@@ -1,156 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Football Live — Complete Guide &amp; Code</title>
-  <style>
-    :root {
-      --bg: #070d19;
-      --panel: #0f1b30;
-      --panel-2: #152542;
-      --border: #243961;
-      --text: #eef3ff;
-      --muted: #98abc9;
-      --accent: #17e06b;
-      --accent-2: #00b4ff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 24px 16px 60px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    h1, h2, h3 {
-      line-height: 1.3;
-      margin-top: 28px;
-      margin-bottom: 12px;
-    }
-    h1 { font-size: 1.75rem; margin-top: 0; }
-    h2 { font-size: 1.35rem; color: var(--accent); }
-    h3 { font-size: 1.1rem; color: var(--accent-2); }
-    p, li { color: var(--text); }
-    .muted { color: var(--muted); }
-    ul, ol { padding-left: 22px; }
-    li { margin-bottom: 6px; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-    }
-    code {
-      background: var(--panel-2);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-    }
-    .code-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-bottom: none;
-      border-radius: 12px 12px 0 0;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    button.copy-btn {
-      background: var(--accent);
-      color: #04210f;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.copy-btn:active { transform: scale(0.96); }
-    pre {
-      margin: 0;
-      background: #050912;
-      border: 1px solid var(--border);
-      border-radius: 0 0 12px 12px;
-      padding: 16px;
-      overflow-x: auto;
-      max-height: 520px;
-    }
-    pre code {
-      background: none;
-      padding: 0;
-      font-size: 0.82rem;
-      line-height: 1.45;
-      color: #d8e6ff;
-      white-space: pre;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="card">
-      <p>The previous snippet had some tabs shortened. Here is the <strong>100% COMPLETE, FULL HTML CODE</strong> with every single feature, tab, animation, player, and language included—nothing is left out.</p>
-
-      <h2>What is in this complete file:</h2>
-      <ol>
-        <li><strong>5 Bottom Tabs (All 100% functional):</strong>
-          <ul>
-            <li>🔴 <strong>Live:</strong> Live matches, scores, elapsed minutes, glowing indicators, auto-refresh.</li>
-            <li>📅 <strong>Matches:</strong> Date picker, previous/next day buttons, grouped by league.</li>
-            <li>🏆 <strong>Leagues:</strong> All 10 major competitions with <strong>Standings Table</strong>, <strong>Upcoming Fixtures</strong>, <strong>Recent Results</strong>, <strong>Top Scorers (with faces)</strong>, and <strong>Top Assists (with faces)</strong>.</li>
-            <li>📺 <strong>TV Hub:</strong> Direct in-app player (plays <code>.m3u8</code> and YouTube Live directly on your screen), preloaded with test streams and club TV, plus a button to save your own channels.</li>
-            <li>⭐ <strong>Favorites:</strong> Saved clubs with their games today.</li>
-          </ul>
-        </li>
-        <li><strong>Match Popup Window:</strong>
-          <ul>
-            <li><strong>Summary:</strong> Live goals, yellow/red cards, substitutions, and VAR alerts.</li>
-            <li><strong>Stats:</strong> Live possession, shots, passes bars.</li>
-            <li><strong>Lineups on a Pitch:</strong> Real green tactical pitch with player faces and formations, plus substitutes.</li>
-            <li><strong>H2H (Head-to-Head):</strong> Win/Draw comparison bar and the last 10 previous games between the two clubs.</li>
-            <li><strong>Stream Tab:</strong> Direct player for any link you paste, plus one-tap direct buttons for official broadcast rights in Iraq (<strong>1001.tv</strong>, <strong>beIN SPORTS</strong>, and <strong>Official YouTube Highlights</strong>).</li>
-            <li><strong>Share Button:</strong> Send any match link to your friends on WhatsApp, Instagram, or Telegram.</li>
-          </ul>
-        </li>
-        <li><strong>Clubs &amp; Players:</strong>
-          <ul>
-            <li><strong>Club Page:</strong> Recent Form badges (Green <strong>W</strong>, Gray <strong>D</strong>, Red <strong>L</strong>), upcoming games, and squad photos grouped by Goalkeepers, Defenders, Midfielders, and Attackers.</li>
-            <li><strong>Player Page:</strong> Player photo, age, nationality, height, weight, goals, assists, rating, and minutes played.</li>
-          </ul>
-        </li>
-        <li><strong>🌐 Language Picker:</strong>
-          <ul>
-            <li>English, <strong>Kurdish (Badîni)</strong>, and <strong>Arabic</strong>, with full automatic <strong>Right-to-Left (RTL)</strong> layout.</li>
-          </ul>
-        </li>
-        <li><strong>Smart API Cache:</strong> Saves your 100 free daily requests so you and your friends don't run out.</li>
-      </ol>
-    </div>
-
-    <h3>The Complete <code>index.html</code></h3>
-    <div class="code-toolbar">
-      <span>index.html</span>
-      <button class="copy-btn" type="button" onclick="copySource()">Copy Code</button>
-    </div>
-    <pre><code id="sourceCode">&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"&gt;
-&lt;meta name="theme-color" content="#050a16"&gt;
-&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;
-&lt;meta name="apple-mobile-web-app-title" content="Football Live"&gt;
-&lt;title&gt;FOOTBALL LIVE&lt;/title&gt;
-&lt;style&gt;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Football Live">
+<title>FOOTBALL LIVE</title>
+<style>
 :root{--bg:#050a16;--card:#0e1a30;--card2:#15264a;--line:#1f3258;--txt:#eaf0ff;--mut:#8a9bbd;--g:#17e06b;--g2:#00b4ff;--r:#ff4d5e;--y:#ffd23f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
@@ -314,31 +171,31 @@ input[type=text],input[type=password],input[type=number],select,#q{width:100%;ba
 label{display:block;margin:14px 0 6px;color:var(--mut);font-size:13px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--g);padding:10px 18px;border-radius:22px;z-index:99;display:none;animation:toast .3s;box-shadow:0 0 20px rgba(23,224,107,.3)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#splash{display:none}}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;div id="splash"&gt;&lt;div class="ball"&gt;⚽&lt;/div&gt;&lt;div class="nm"&gt;FOOTBALL &lt;b&gt;LIVE&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;header&gt;
-  &lt;div class="logo"&gt;⚽ FOOTBALL &lt;b&gt;LIVE&lt;/b&gt;&lt;/div&gt;
-  &lt;div class="hb"&gt;
-    &lt;button id="bL" title="Language"&gt;🌐&lt;/button&gt;
-    &lt;button id="bS" title="Search"&gt;🔍&lt;/button&gt;
-    &lt;button id="bG" title="Settings"&gt;⚙️&lt;/button&gt;
-  &lt;/div&gt;
-&lt;/header&gt;
-&lt;main id="app"&gt;&lt;/main&gt;
-&lt;nav id="nav"&gt;
-  &lt;button data-t="live"&gt;&lt;span&gt;🔴&lt;/span&gt;&lt;em data-i="nav_live"&gt;Live&lt;/em&gt;&lt;/button&gt;
-  &lt;button data-t="matches"&gt;&lt;span&gt;📅&lt;/span&gt;&lt;em data-i="nav_matches"&gt;Matches&lt;/em&gt;&lt;/button&gt;
-  &lt;button data-t="leagues"&gt;&lt;span&gt;🏆&lt;/span&gt;&lt;em data-i="nav_leagues"&gt;Leagues&lt;/em&gt;&lt;/button&gt;
-  &lt;button data-t="tv"&gt;&lt;span&gt;📺&lt;/span&gt;&lt;em data-i="nav_tv"&gt;TV Hub&lt;/em&gt;&lt;/button&gt;
-  &lt;button data-t="favs"&gt;&lt;span&gt;⭐&lt;/span&gt;&lt;em data-i="nav_favs"&gt;Favorites&lt;/em&gt;&lt;/button&gt;
-&lt;/nav&gt;
-&lt;div class="sheet" id="sheet"&gt;&lt;div class="sh"&gt;&lt;div class="shh"&gt;&lt;button id="shBack"&gt;←&lt;/button&gt;&lt;div id="shT"&gt;&lt;/div&gt;&lt;button id="shX"&gt;✕&lt;/button&gt;&lt;/div&gt;&lt;div id="shB"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;div id="toast"&gt;&lt;/div&gt;
+</style>
+</head>
+<body>
+<div id="splash"><div class="ball">⚽</div><div class="nm">FOOTBALL <b>LIVE</b></div></div>
+<header>
+  <div class="logo">⚽ FOOTBALL <b>LIVE</b></div>
+  <div class="hb">
+    <button id="bL" title="Language">🌐</button>
+    <button id="bS" title="Search">🔍</button>
+    <button id="bG" title="Settings">⚙️</button>
+  </div>
+</header>
+<main id="app"></main>
+<nav id="nav">
+  <button data-t="live"><span>🔴</span><em data-i="nav_live">Live</em></button>
+  <button data-t="matches"><span>📅</span><em data-i="nav_matches">Matches</em></button>
+  <button data-t="leagues"><span>🏆</span><em data-i="nav_leagues">Leagues</em></button>
+  <button data-t="tv"><span>📺</span><em data-i="nav_tv">TV Hub</em></button>
+  <button data-t="favs"><span>⭐</span><em data-i="nav_favs">Favorites</em></button>
+</nav>
+<div class="sheet" id="sheet"><div class="sh"><div class="shh"><button id="shBack">←</button><div id="shT"></div><button id="shX">✕</button></div><div id="shB"></div></div></div>
+<div id="toast"></div>
 
-&lt;script src="https://cdn.jsdelivr.net/npm/hls.js@1"&gt;&lt;/script&gt;
-&lt;script&gt;
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
 const LEAGUES=[{id:39,n:'Premier League'},{id:140,n:'La Liga'},{id:78,n:'Bundesliga'},{id:135,n:'Serie A'},{id:61,n:'Ligue 1'},{id:2,n:'Champions League'},{id:3,n:'Europa League'},{id:1,n:'World Cup'},{id:253,n:'MLS'},{id:307,n:'Saudi Pro League'}];
 const STREAMS={};
 
@@ -354,8 +211,8 @@ const I18N={
     watch_bein:'📺 Watch Live on beIN SPORTS',
     watch_yt:'▶️ Watch Official YouTube Highlights',
     custom_stream:'Have your own stream link?',
-    save_play:'Save &amp; play',
-    my_clubs:'My clubs',no_favs:'⭐ No favorite clubs yet.&lt;br&gt;Open a club and tap ☆.',
+    save_play:'Save & play',
+    my_clubs:'My clubs',no_favs:'⭐ No favorite clubs yet.<br>Open a club and tap ☆.',
     search_ph:'Club or league (min 3 letters)',go:'Go',
     settings:'Settings',save:'Save',clear_cache:'Clear saved data (cache)',
     starts_in:'Starts in',ft:'Full time',saved:'Saved ✓',
@@ -374,7 +231,7 @@ const I18N={
     watch_yt:'▶️ کورتیا یاریێ ل یوتیوبێ فەرمی',
     custom_stream:'لینکا تە یا تایبەت یا هەی؟',
     save_play:'پاشکەفت و لێدان',
-    my_clubs:'یانەیێن من',no_favs:'⭐ چ یانە نەهاتینە هەلبژارتن.&lt;br&gt;یانەیەکێ ڤەکە و ستێرکێ لێبدە.',
+    my_clubs:'یانەیێن من',no_favs:'⭐ چ یانە نەهاتینە هەلبژارتن.<br>یانەیەکێ ڤەکە و ستێرکێ لێبدە.',
     search_ph:'ناڤێ یانێ یان خولێ بنڤیسە...',go:'لێگەڕیان',
     settings:'ڕێکخستن',save:'پاشکەفت',clear_cache:'پاقژکرنا کاشێ',
     starts_in:'دەستپێدکەت پشتی',ft:'دوماهیک هات',saved:'هاتە پاشکەفتن ✓',
@@ -393,7 +250,7 @@ const I18N={
     watch_yt:'▶️ ملخص المباراة الرسمي (YouTube)',
     custom_stream:'هل لديك رابط بث مباشر خاص؟',
     save_play:'حفظ وتشغيل',
-    my_clubs:'أنديتي المفضلة',no_favs:'⭐ لا توجد أندية مفضلة بعد.&lt;br&gt;افتح أي نادٍ واضغط على النجمة.',
+    my_clubs:'أنديتي المفضلة',no_favs:'⭐ لا توجد أندية مفضلة بعد.<br>افتح أي نادٍ واضغط على النجمة.',
     search_ph:'ابحث عن نادٍ أو بطولة...',go:'بحث',
     settings:'الإعدادات',save:'حفظ',clear_cache:'مسح الذاكرة المؤقتة',
     starts_in:'تبدأ خلال',ft:'نهاية المباراة',saved:'تم الحفظ ✓',
@@ -403,31 +260,31 @@ const I18N={
 };
 
 let curLang = localStorage.getItem('fl_lang') || 'en';
-function t(k){ return (I18N[curLang] &amp;&amp; I18N[curLang][k]) || I18N.en[k] || k; }
+function t(k){ return (I18N[curLang] && I18N[curLang][k]) || I18N.en[k] || k; }
 function applyLangUI(){
   document.body.classList.toggle('rtl', curLang === 'ku' || curLang === 'ar');
-  document.querySelectorAll('[data-i]').forEach(el =&gt; { el.textContent = t(el.dataset.i); });
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
 }
 
-const $=s=&gt;document.querySelector(s);
-const esc=s=&gt;String(s??'').replace(/[&amp;&lt;&gt;"']/g,c=&gt;({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;',"'":'&amp;#39;'}[c]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 const LIVE=new Set(['1H','HT','2H','ET','BT','P','LIVE','INT']),FIN=new Set(['FT','AET','PEN']);
-const IDS=LEAGUES.map(x=&gt;x.id);
+const IDS=LEAGUES.map(x=>x.id);
 const TZ=encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
-const ymd=d=&gt;new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const addDays=(s,n)=&gt;{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
-const hm=x=&gt;new Date(x).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-const defSeason=()=&gt;{const d=new Date(),y=d.getFullYear();return d.getMonth()&gt;=6?y:y-1};
+const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const hm=x=>new Date(x).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const defSeason=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=6?y:y-1};
 const S={tab:'live',date:ymd(new Date()),top:true,lg:39,lv:'table',season:+localStorage.getItem('fl_season')||defSeason()};
 let rid=0;
 
 async function api(path,ttl=600,force=false){
   const base=localStorage.getItem('fl_base')||'https://v3.football.api-sports.io';
   const key=localStorage.getItem('fl_key')||'';
-  if(!key&amp;&amp;!localStorage.getItem('fl_base'))throw new Error('NOKEY');
+  if(!key&&!localStorage.getItem('fl_base'))throw new Error('NOKEY');
   const ck='c:'+path,c=store.get(ck,null);
-  if(c&amp;&amp;!force&amp;&amp;Date.now()-c.t&lt;ttl*1000)return c.d;
+  if(c&&!force&&Date.now()-c.t<ttl*1000)return c.d;
   let r;
   try{r=await fetch(base+path,{headers:key?{'x-apisports-key':key}:{}})}
   catch(e){if(c)return c.d;throw new Error('No internet, or request was blocked.')}
@@ -436,30 +293,30 @@ async function api(path,ttl=600,force=false){
   const er=j.errors,em=Array.isArray(er)?er[0]:Object.values(er||{})[0];
   if(em){if(c)return c.d;throw new Error(em)}
   try{store.set(ck,{t:Date.now(),d:j.response})}
-  catch{Object.keys(localStorage).filter(k=&gt;k.startsWith('c:')).forEach(k=&gt;localStorage.removeItem(k));try{store.set(ck,{t:Date.now(),d:j.response})}catch{}}
+  catch{Object.keys(localStorage).filter(k=>k.startsWith('c:')).forEach(k=>localStorage.removeItem(k));try{store.set(ck,{t:Date.now(),d:j.response})}catch{}}
   return j.response;
 }
 
-const skel=()=&gt;'&lt;div class="sk"&gt;&lt;/div&gt;'.repeat(6);
-const empty=m=&gt;`&lt;div class="empty"&gt;${m}&lt;/div&gt;`;
-const logo=u=&gt;u?`&lt;img src="${esc(u)}" loading="lazy" onerror="this.style.visibility='hidden'"&gt;`:'';
-const face=id=&gt;`https://media.api-sports.io/football/players/${id}.png`;
-const ph=u=&gt;`&lt;div class="ph"&gt;&lt;i&gt;👤&lt;/i&gt;${u?`&lt;img src="${esc(u)}" loading="lazy" onerror="this.remove()"&gt;`:''}&lt;/div&gt;`;
-const shortN=n=&gt;String(n||'').split(' ').pop();
+const skel=()=>'<div class="sk"></div>'.repeat(6);
+const empty=m=>`<div class="empty">${m}</div>`;
+const logo=u=>u?`<img src="${esc(u)}" loading="lazy" onerror="this.style.visibility='hidden'">`:'';
+const face=id=>`https://media.api-sports.io/football/players/${id}.png`;
+const ph=u=>`<div class="ph"><i>👤</i>${u?`<img src="${esc(u)}" loading="lazy" onerror="this.remove()">`:''}</div>`;
+const shortN=n=>String(n||'').split(' ').pop();
 function errBox(e){
   const m=e.message||String(e);
-  if(m==='NOKEY')return `&lt;div class="empty"&gt;&lt;h3&gt;Welcome 👋&lt;/h3&gt;&lt;p&gt;To see real matches, add your free API-Football key.&lt;/p&gt;&lt;button class="btn" data-act="settings"&gt;🔑 Add API key&lt;/button&gt;&lt;/div&gt;`;
-  const hint=/plan|season|free/i.test(m)?'&lt;p&gt;Free plan tip: open ⚙️ Settings and set Season to 2023.&lt;/p&gt;':'';
-  return `&lt;div class="empty"&gt;&lt;h3&gt;Problem&lt;/h3&gt;&lt;p&gt;${esc(m)}&lt;/p&gt;${hint}&lt;button class="btn" data-act="settings"&gt;⚙️ Settings&lt;/button&gt;&lt;/div&gt;`;
+  if(m==='NOKEY')return `<div class="empty"><h3>Welcome 👋</h3><p>To see real matches, add your free API-Football key.</p><button class="btn" data-act="settings">🔑 Add API key</button></div>`;
+  const hint=/plan|season|free/i.test(m)?'<p>Free plan tip: open ⚙️ Settings and set Season to 2023.</p>':'';
+  return `<div class="empty"><h3>Problem</h3><p>${esc(m)}</p>${hint}<button class="btn" data-act="settings">⚙️ Settings</button></div>`;
 }
-function toast(m){const t=$('#toast');t.style.display='none';void t.offsetWidth;t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=&gt;t.style.display='none',1800)}
-const getFavs=()=&gt;store.get('fl2_favs',[]);
-const isFav=id=&gt;getFavs().some(t=&gt;t.id==id);
-function toggleFav(t){let f=getFavs();f=f.some(x=&gt;x.id==t.id)?f.filter(x=&gt;x.id!=t.id):[...f,t];store.set('fl2_favs',f)}
-const attrT=t=&gt;`data-team="${t.id}" data-name="${esc(t.name)}" data-logo="${esc(t.logo||'')}"`;
+function toast(m){const t=$('#toast');t.style.display='none';void t.offsetWidth;t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',1800)}
+const getFavs=()=>store.get('fl2_favs',[]);
+const isFav=id=>getFavs().some(t=>t.id==id);
+function toggleFav(t){let f=getFavs();f=f.some(x=>x.id==t.id)?f.filter(x=>x.id!=t.id):[...f,t];store.set('fl2_favs',f)}
+const attrT=t=>`data-team="${t.id}" data-name="${esc(t.name)}" data-logo="${esc(t.logo||'')}"`;
 
-const myStreams=()=&gt;store.get('fl_streams',{});
-const getStream=id=&gt;STREAMS[id]||myStreams()[id]||'';
+const myStreams=()=>store.get('fl_streams',{});
+const getStream=id=>STREAMS[id]||myStreams()[id]||'';
 function toEmbed(u){
   u=String(u||'').trim();
   if(!/^https:\/\//i.test(u))return '';
@@ -468,73 +325,73 @@ function toEmbed(u){
 }
 function hls(v,u){
   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u;return}
-  if(window.Hls&amp;&amp;Hls.isSupported()){const h=new Hls();h.loadSource(u);h.attachMedia(v)}
+  if(window.Hls&&Hls.isSupported()){const h=new Hls();h.loadSource(u);h.attachMedia(v)}
   else v.src=u;
 }
 
 function row(f){
   const s=f.fixture.status.short,L=LIVE.has(s),F=FIN.has(s);
-  const mid=(L||F)?`&lt;b class="sc ${L?'lv':''}"&gt;${f.goals.home??0} - ${f.goals.away??0}&lt;/b&gt;`:`&lt;b class="tm"&gt;${hm(f.fixture.date)}&lt;/b&gt;`;
-  const sub=L?`&lt;small class="lv"&gt;&lt;span class="dot"&gt;&lt;/span&gt;${s==='HT'?'HT':(f.fixture.status.elapsed||'')+"'"}&lt;/small&gt;`:F?`&lt;small&gt;${t('ft')}&lt;/small&gt;`:['NS','TBD'].includes(s)?'':`&lt;small&gt;${esc(s)}&lt;/small&gt;`;
-  const w=getStream(f.fixture.id)?'&lt;small class="lv"&gt;📺 Watch&lt;/small&gt;':'';
-  return `&lt;div class="m ${L?'live':''}" data-fx="${f.fixture.id}"&gt;&lt;div class="t1"&gt;&lt;span&gt;${esc(f.teams.home.name)}&lt;/span&gt;${logo(f.teams.home.logo)}&lt;/div&gt;&lt;div class="mid"&gt;${mid}${sub}${w}&lt;/div&gt;&lt;div class="t2"&gt;${logo(f.teams.away.logo)}&lt;span&gt;${esc(f.teams.away.name)}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const mid=(L||F)?`<b class="sc ${L?'lv':''}">${f.goals.home??0} - ${f.goals.away??0}</b>`:`<b class="tm">${hm(f.fixture.date)}</b>`;
+  const sub=L?`<small class="lv"><span class="dot"></span>${s==='HT'?'HT':(f.fixture.status.elapsed||'')+"'"}</small>`:F?`<small>${t('ft')}</small>`:['NS','TBD'].includes(s)?'':`<small>${esc(s)}</small>`;
+  const w=getStream(f.fixture.id)?'<small class="lv">📺 Watch</small>':'';
+  return `<div class="m ${L?'live':''}" data-fx="${f.fixture.id}"><div class="t1"><span>${esc(f.teams.home.name)}</span>${logo(f.teams.home.logo)}</div><div class="mid">${mid}${sub}${w}</div><div class="t2">${logo(f.teams.away.logo)}<span>${esc(f.teams.away.name)}</span></div></div>`;
 }
 function groups(list){
   const m=new Map();
-  list.forEach(f=&gt;{const k=f.league.id;if(!m.has(k))m.set(k,{l:f.league,a:[]});m.get(k).a.push(f)});
-  return [...m.values()].sort((a,b)=&gt;{const i=IDS.indexOf(a.l.id),j=IDS.indexOf(b.l.id);return (i&lt;0?99:i)-(j&lt;0?99:j)||a.l.name.localeCompare(b.l.name)})
-  .map(g=&gt;`&lt;div class="card"&gt;&lt;div class="lh"&gt;${logo(g.l.logo)}&lt;span&gt;${esc(g.l.name)}&lt;/span&gt;&lt;small&gt;${esc(g.l.country||'')}&lt;/small&gt;&lt;/div&gt;${g.a.sort((x,y)=&gt;x.fixture.timestamp-y.fixture.timestamp).map(row).join('')}&lt;/div&gt;`).join('');
+  list.forEach(f=>{const k=f.league.id;if(!m.has(k))m.set(k,{l:f.league,a:[]});m.get(k).a.push(f)});
+  return [...m.values()].sort((a,b)=>{const i=IDS.indexOf(a.l.id),j=IDS.indexOf(b.l.id);return (i<0?99:i)-(j<0?99:j)||a.l.name.localeCompare(b.l.name)})
+  .map(g=>`<div class="card"><div class="lh">${logo(g.l.logo)}<span>${esc(g.l.name)}</span><small>${esc(g.l.country||'')}</small></div>${g.a.sort((x,y)=>x.fixture.timestamp-y.fixture.timestamp).map(row).join('')}</div>`).join('');
 }
-const topChips=()=&gt;`&lt;button class="chip ${S.top?'on':''}" data-act="top"&gt;${t('top10')}&lt;/button&gt;&lt;button class="chip ${!S.top?'on':''}" data-act="all"&gt;${t('all')}&lt;/button&gt;`;
+const topChips=()=>`<button class="chip ${S.top?'on':''}" data-act="top">${t('top10')}</button><button class="chip ${!S.top?'on':''}" data-act="all">${t('all')}</button>`;
 
 async function load(fn){
   const my=++rid;app.innerHTML=skel();
   try{const h=await fn();if(my===rid)app.innerHTML=h}catch(e){if(my===rid)app.innerHTML=errBox(e)}
 }
 
-const vLive=force=&gt;load(async()=&gt;{
+const vLive=force=>load(async()=>{
   let r=await api('/fixtures?live=all',60,force);
-  if(S.top)r=r.filter(f=&gt;IDS.includes(f.league.id));
+  if(S.top)r=r.filter(f=>IDS.includes(f.league.id));
   const auto=localStorage.getItem('fl_auto')==='1';
-  return `&lt;div class="hero"&gt;&lt;div class="hn"&gt;${r.length}&lt;/div&gt;&lt;div&gt;&lt;b&gt;${r.length?`&lt;span class="dot"&gt;&lt;/span&gt;${t('live_now')}`:t('no_live')}&lt;/b&gt;&lt;small&gt;${t('refresh')} · 1 req&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="bar"&gt;&lt;button class="chip" data-act="refresh"&gt;${t('refresh')}&lt;/button&gt;${topChips()}&lt;button class="chip ${auto?'on':''}" data-act="auto"&gt;${t('auto')} ${auto?'ON':'OFF'}&lt;/button&gt;&lt;/div&gt;`+(r.length?groups(r):empty(t('no_live_sub')));
+  return `<div class="hero"><div class="hn">${r.length}</div><div><b>${r.length?`<span class="dot"></span>${t('live_now')}`:t('no_live')}</b><small>${t('refresh')} · 1 req</small></div></div><div class="bar"><button class="chip" data-act="refresh">${t('refresh')}</button>${topChips()}<button class="chip ${auto?'on':''}" data-act="auto">${t('auto')} ${auto?'ON':'OFF'}</button></div>`+(r.length?groups(r):empty(t('no_live_sub')));
 });
 
-const vMatches=force=&gt;load(async()=&gt;{
+const vMatches=force=>load(async()=>{
   const today=ymd(new Date());
-  let r=await api(`/fixtures?date=${S.date}&amp;timezone=${TZ}`,S.date===today?300:3600,force);
-  if(S.top)r=r.filter(f=&gt;IDS.includes(f.league.id));
-  return `&lt;div class="dbar"&gt;&lt;button data-act="prev"&gt;‹&lt;/button&gt;&lt;input type="date" id="dt" value="${S.date}"&gt;&lt;button data-act="next"&gt;›&lt;/button&gt;&lt;/div&gt;&lt;div class="bar"&gt;&lt;button class="chip" data-act="today"&gt;${t('today')}&lt;/button&gt;${topChips()}&lt;/div&gt;`+(r.length?groups(r):empty('No matches for this date.'));
+  let r=await api(`/fixtures?date=${S.date}&timezone=${TZ}`,S.date===today?300:3600,force);
+  if(S.top)r=r.filter(f=>IDS.includes(f.league.id));
+  return `<div class="dbar"><button data-act="prev">‹</button><input type="date" id="dt" value="${S.date}"><button data-act="next">›</button></div><div class="bar"><button class="chip" data-act="today">${t('today')}</button>${topChips()}</div>`+(r.length?groups(r):empty('No matches for this date.'));
 });
 
-const vLeagues=force=&gt;load(async()=&gt;{
-  const chips=`&lt;div class="scroll"&gt;${LEAGUES.map(l=&gt;`&lt;button class="chip ${l.id===S.lg?'on':''}" data-lg="${l.id}"&gt;${esc(l.n)}&lt;/button&gt;`).join('')}&lt;/div&gt;
-  &lt;div class="tabs"&gt;${[['table',t('table')],['fixtures',t('fixtures')],['results',t('results')],['scorers',t('scorers')],['assists',t('assists')]].map(([k,n])=&gt;`&lt;button class="${S.lv===k?'on':''}" data-lv="${k}"&gt;${n}&lt;/button&gt;`).join('')}&lt;/div&gt;`;
-  const note=`&lt;p class="mut" style="font-size:12px;margin:0 2px 10px"&gt;Season ${S.season}/${S.season+1} · Settings ⚙️&lt;/p&gt;`;
+const vLeagues=force=>load(async()=>{
+  const chips=`<div class="scroll">${LEAGUES.map(l=>`<button class="chip ${l.id===S.lg?'on':''}" data-lg="${l.id}">${esc(l.n)}</button>`).join('')}</div>
+  <div class="tabs">${[['table',t('table')],['fixtures',t('fixtures')],['results',t('results')],['scorers',t('scorers')],['assists',t('assists')]].map(([k,n])=>`<button class="${S.lv===k?'on':''}" data-lv="${k}">${n}</button>`).join('')}</div>`;
+  const note=`<p class="mut" style="font-size:12px;margin:0 2px 10px">Season ${S.season}/${S.season+1} · Settings ⚙️</p>`;
 
   if(S.lv==='table'){
-    const r=await api(`/standings?league=${S.lg}&amp;season=${S.season}`,3600,force);
+    const r=await api(`/standings?league=${S.lg}&season=${S.season}`,3600,force);
     const gs=r[0]?.league?.standings;
     if(!gs||!gs.length)return chips+note+empty('No table available for this season.');
-    return chips+note+gs.map(g=&gt;`&lt;div class="card"&gt;${g[0].group?`&lt;div class="lh"&gt;${esc(g[0].group)}&lt;/div&gt;`:''}&lt;table&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th style="text-align:inherit"&gt;Team&lt;/th&gt;&lt;th&gt;P&lt;/th&gt;&lt;th&gt;W&lt;/th&gt;&lt;th&gt;D&lt;/th&gt;&lt;th&gt;L&lt;/th&gt;&lt;th&gt;GD&lt;/th&gt;&lt;th&gt;Pts&lt;/th&gt;&lt;/tr&gt;${g.map(x=&gt;{const d=x.description||'';const c=/Champions League|Promotion|Final|Round of 16|1\/8/i.test(d)?'c1':/Europa|Conference|Play/i.test(d)?'c3':/Relegation/i.test(d)?'c4':'';return `&lt;tr&gt;&lt;td class="rk ${c}"&gt;${x.rank}&lt;/td&gt;&lt;td class="tn" ${attrT(x.team)}&gt;${logo(x.team.logo)}${esc(x.team.name)}&lt;/td&gt;&lt;td&gt;${x.all.played}&lt;/td&gt;&lt;td&gt;${x.all.win}&lt;/td&gt;&lt;td&gt;${x.all.draw}&lt;/td&gt;&lt;td&gt;${x.all.lose}&lt;/td&gt;&lt;td&gt;${x.goalsDiff}&lt;/td&gt;&lt;td class="pts"&gt;${x.points}&lt;/td&gt;&lt;/tr&gt;`}).join('')}&lt;/table&gt;&lt;/div&gt;`).join('');
+    return chips+note+gs.map(g=>`<div class="card">${g[0].group?`<div class="lh">${esc(g[0].group)}</div>`:''}<table><tr><th></th><th style="text-align:inherit">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>${g.map(x=>{const d=x.description||'';const c=/Champions League|Promotion|Final|Round of 16|1\/8/i.test(d)?'c1':/Europa|Conference|Play/i.test(d)?'c3':/Relegation/i.test(d)?'c4':'';return `<tr><td class="rk ${c}">${x.rank}</td><td class="tn" ${attrT(x.team)}>${logo(x.team.logo)}${esc(x.team.name)}</td><td>${x.all.played}</td><td>${x.all.win}</td><td>${x.all.draw}</td><td>${x.all.lose}</td><td>${x.goalsDiff}</td><td class="pts">${x.points}</td></tr>`}).join('')}</table></div>`).join('');
   }
   if(S.lv==='scorers'||S.lv==='assists'){
-    const path=S.lv==='scorers'?`/players/topscorers?league=${S.lg}&amp;season=${S.season}`:`/players/topassists?league=${S.lg}&amp;season=${S.season}`;
+    const path=S.lv==='scorers'?`/players/topscorers?league=${S.lg}&season=${S.season}`:`/players/topassists?league=${S.lg}&season=${S.season}`;
     const r=await api(path,3600,force);
     if(!r.length)return chips+note+empty('No stats for this season.');
-    return chips+note+`&lt;div class="card"&gt;${r.slice(0,20).map((x,i)=&gt;{const s=x.statistics[0]||{};const isSc=S.lv==='scorers';return `&lt;div class="li" data-pl="${x.player.id}" data-name="${esc(x.player.name)}" style="animation-delay:${i*30}ms"&gt;&lt;b style="width:22px;color:var(--mut)"&gt;${i+1}&lt;/b&gt;${ph(x.player.photo)}&lt;div style="min-width:0"&gt;&lt;b&gt;${esc(x.player.name)}&lt;/b&gt;&lt;br&gt;&lt;small&gt;${esc(s.team?.name||'')}&lt;/small&gt;&lt;/div&gt;&lt;div style="margin-left:auto;text-align:right"&gt;&lt;b style="color:var(--g);font-size:18px"&gt;${isSc?'⚽ '+(s.goals?.total??0):'🎯 '+(s.goals?.assists??0)}&lt;/b&gt;&lt;br&gt;&lt;small&gt;${isSc?(s.goals?.assists??0)+' assists':(s.goals?.total??0)+' goals'}&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;`}).join('')}&lt;/div&gt;`;
+    return chips+note+`<div class="card">${r.slice(0,20).map((x,i)=>{const s=x.statistics[0]||{};const isSc=S.lv==='scorers';return `<div class="li" data-pl="${x.player.id}" data-name="${esc(x.player.name)}" style="animation-delay:${i*30}ms"><b style="width:22px;color:var(--mut)">${i+1}</b>${ph(x.player.photo)}<div style="min-width:0"><b>${esc(x.player.name)}</b><br><small>${esc(s.team?.name||'')}</small></div><div style="margin-left:auto;text-align:right"><b style="color:var(--g);font-size:18px">${isSc?'⚽ '+(s.goals?.total??0):'🎯 '+(s.goals?.assists??0)}</b><br><small>${isSc?(s.goals?.assists??0)+' assists':(s.goals?.total??0)+' goals'}</small></div></div>`}).join('')}</div>`;
   }
-  const r=await api(`/fixtures?league=${S.lg}&amp;season=${S.season}`,3600,force);
+  const r=await api(`/fixtures?league=${S.lg}&season=${S.season}`,3600,force);
   if(S.lv==='fixtures'){
-    const a=r.filter(f=&gt;['NS','TBD'].includes(f.fixture.status.short)).sort((x,y)=&gt;x.fixture.timestamp-y.fixture.timestamp).slice(0,30);
+    const a=r.filter(f=>['NS','TBD'].includes(f.fixture.status.short)).sort((x,y)=>x.fixture.timestamp-y.fixture.timestamp).slice(0,30);
     return chips+note+(a.length?dated(a):empty('No upcoming fixtures.'));
   }
-  const a=r.filter(f=&gt;FIN.has(f.fixture.status.short)).sort((x,y)=&gt;y.fixture.timestamp-x.fixture.timestamp).slice(0,30);
+  const a=r.filter(f=>FIN.has(f.fixture.status.short)).sort((x,y)=>y.fixture.timestamp-x.fixture.timestamp).slice(0,30);
   return chips+note+(a.length?dated(a):empty('No results yet.'));
 });
 
 function dated(list){
-  const m={};list.forEach(f=&gt;{const d=new Date(f.fixture.date).toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'});(m[d]=m[d]||[]).push(f)});
-  return Object.entries(m).map(([d,a])=&gt;`&lt;div class="card"&gt;&lt;div class="lh"&gt;&lt;span&gt;${d}&lt;/span&gt;&lt;/div&gt;${a.map(row).join('')}&lt;/div&gt;`).join('');
+  const m={};list.forEach(f=>{const d=new Date(f.fixture.date).toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'});(m[d]=m[d]||[]).push(f)});
+  return Object.entries(m).map(([d,a])=>`<div class="card"><div class="lh"><span>${d}</span></div>${a.map(row).join('')}</div>`).join('');
 }
 
 function vTv(){
@@ -546,21 +403,21 @@ function vTv(){
   const channels = store.get('fl_tv_channels', defaultChannels);
 
   app.innerHTML = `
-    &lt;h2 style="margin:4px 0 12px"&gt;📺 ${t('nav_tv')}&lt;/h2&gt;
-    &lt;div class="player-box" id="tvPlayer"&gt;
-      &lt;div style="padding:48px 16px;text-align:center;color:var(--mut)"&gt;${t('tv_select')}&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;button class="btn" id="addTvBtn" style="width:100%;margin-bottom:14px"&gt;${t('add_channel')}&lt;/button&gt;
-    &lt;div class="tv-grid"&gt;${channels.map((c,i)=&gt;`
-      &lt;div class="tv-card" data-tv-url="${esc(c.u)}"&gt;
-        &lt;button class="tv-del" data-tv-del="${i}" title="Delete"&gt;✕&lt;/button&gt;
-        &lt;span&gt;📺&lt;/span&gt;
-        &lt;b&gt;${esc(c.n)}&lt;/b&gt;
-      &lt;/div&gt;
-    `).join('')}&lt;/div&gt;
+    <h2 style="margin:4px 0 12px">📺 ${t('nav_tv')}</h2>
+    <div class="player-box" id="tvPlayer">
+      <div style="padding:48px 16px;text-align:center;color:var(--mut)">${t('tv_select')}</div>
+    </div>
+    <button class="btn" id="addTvBtn" style="width:100%;margin-bottom:14px">${t('add_channel')}</button>
+    <div class="tv-grid">${channels.map((c,i)=>`
+      <div class="tv-card" data-tv-url="${esc(c.u)}">
+        <button class="tv-del" data-tv-del="${i}" title="Delete">✕</button>
+        <span>📺</span>
+        <b>${esc(c.n)}</b>
+      </div>
+    `).join('')}</div>
   `;
 
-  $('#addTvBtn').onclick=()=&gt;{
+  $('#addTvBtn').onclick=()=>{
     const n = prompt("Channel Name:");
     if(!n) return;
     const u = prompt("Paste Stream Link (YouTube embed or direct .m3u8):");
@@ -572,15 +429,15 @@ function vTv(){
     vTv();
   };
 
-  app.querySelectorAll('[data-tv-url]').forEach(card=&gt;{
-    card.onclick=(e)=&gt;{
+  app.querySelectorAll('[data-tv-url]').forEach(card=>{
+    card.onclick=(e)=>{
       if(e.target.dataset.tvDel !== undefined) return;
       playTvStream(card.dataset.tvUrl);
     };
   });
 
-  app.querySelectorAll('[data-tv-del]').forEach(btn=&gt;{
-    btn.onclick=(e)=&gt;{
+  app.querySelectorAll('[data-tv-del]').forEach(btn=>{
+    btn.onclick=(e)=>{
       e.stopPropagation();
       const idx = +btn.dataset.tvDel;
       const list = store.get('fl_tv_channels', defaultChannels);
@@ -596,29 +453,29 @@ function playTvStream(u){
   if(!box) return;
   const isM3u8 = /\.m3u8(\?|$)/i.test(u);
   if(isM3u8){
-    box.innerHTML = `&lt;video id="tvVid" controls autoplay playsinline&gt;&lt;/video&gt;`;
+    box.innerHTML = `<video id="tvVid" controls autoplay playsinline></video>`;
     const v = box.querySelector('#tvVid');
     hls(v, u);
   } else {
-    box.innerHTML = `&lt;iframe src="${esc(u)}" allowfullscreen allow="autoplay;fullscreen;picture-in-picture"&gt;&lt;/iframe&gt;`;
+    box.innerHTML = `<iframe src="${esc(u)}" allowfullscreen allow="autoplay;fullscreen;picture-in-picture"></iframe>`;
   }
 }
 
-const vFavs=()=&gt;load(async()=&gt;{
+const vFavs=()=>load(async()=>{
   const fv=getFavs();
   if(!fv.length)return empty(t('no_favs'));
-  let h=`&lt;div class="card"&gt;&lt;div class="lh"&gt;&lt;span&gt;${t('my_clubs')}&lt;/span&gt;&lt;/div&gt;${fv.map(t=&gt;`&lt;div class="li" ${attrT(t)}&gt;${logo(t.logo)}&lt;span&gt;${esc(t.name)}&lt;/span&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;`;
+  let h=`<div class="card"><div class="lh"><span>${t('my_clubs')}</span></div>${fv.map(t=>`<div class="li" ${attrT(t)}>${logo(t.logo)}<span>${esc(t.name)}</span></div>`).join('')}</div>`;
   try{
-    const r=await api(`/fixtures?date=${ymd(new Date())}&amp;timezone=${TZ}`,600);
-    const ids=fv.map(t=&gt;+t.id),mine=r.filter(f=&gt;ids.includes(f.teams.home.id)||ids.includes(f.teams.away.id));
-    h+=`&lt;h3 class="sec"&gt;${t('today')}&lt;/h3&gt;`+(mine.length?groups(mine):empty('No matches today for your clubs.'));
+    const r=await api(`/fixtures?date=${ymd(new Date())}&timezone=${TZ}`,600);
+    const ids=fv.map(t=>+t.id),mine=r.filter(f=>ids.includes(f.teams.home.id)||ids.includes(f.teams.away.id));
+    h+=`<h3 class="sec">${t('today')}</h3>`+(mine.length?groups(mine):empty('No matches today for your clubs.'));
   }catch(e){h+=errBox(e)}
   return h;
 });
 
 function render(force){
   applyLangUI();
-  document.querySelectorAll('#nav button').forEach(b=&gt;b.classList.toggle('on',b.dataset.t===S.tab));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
   if(S.tab==='tv') vTv();
   else ({live:vLive,matches:vMatches,leagues:vLeagues,favs:vFavs})[S.tab](force===true);
 }
@@ -630,137 +487,137 @@ function showTop(){
   if(!t){sheet.classList.remove('on');document.body.style.overflow='';return}
   sheet.classList.add('on');document.body.style.overflow='hidden';
   $('#shT').textContent=t.title;const b=$('#shB');b.innerHTML='';b.scrollTop=0;
-  t.fn(b,()=&gt;stack[stack.length-1]===t);
+  t.fn(b,()=>stack[stack.length-1]===t);
 }
-const closeAll=()=&gt;{stack.length=0;showTop()};
+const closeAll=()=>{stack.length=0;showTop()};
 $('#shX').onclick=closeAll;
-$('#shBack').onclick=()=&gt;{stack.pop();showTop()};
+$('#shBack').onclick=()=>{stack.pop();showTop()};
 
 function openMatch(id){
-  push('Match',(b,alive)=&gt;{
-    const go=async force=&gt;{
+  push('Match',(b,alive)=>{
+    const go=async force=>{
       try{
         const r=await api('/fixtures?id='+id,120,force);
         if(!alive())return;
         if(!r[0]){b.innerHTML=empty('Match not found.');return}
-        renderMatch(b,r[0],()=&gt;{b.innerHTML=skel();go(true)});
+        renderMatch(b,r[0],()=>{b.innerHTML=skel();go(true)});
       }catch(e){if(alive())b.innerHTML=errBox(e)}
     };
     b.innerHTML=skel();go(false);
   });
 }
 
-const num=v=&gt;parseFloat(String(v??0).replace('%',''))||0;
+const num=v=>parseFloat(String(v??0).replace('%',''))||0;
 function renderMatch(b,f,reload){
   const s=f.fixture.status.short,L=LIVE.has(s),F=FIN.has(s);
-  const T=t=&gt;`&lt;div class="tt" ${attrT(t)}&gt;${logo(t.logo)}&lt;span&gt;${esc(t.name)}&lt;/span&gt;&lt;/div&gt;`;
+  const T=t=>`<div class="tt" ${attrT(t)}>${logo(t.logo)}<span>${esc(t.name)}</span></div>`;
   const score=(L||F)?`${f.goals.home??0} - ${f.goals.away??0}`:hm(f.fixture.date);
   let st;
-  if(L)st=`&lt;span class="lv"&gt;&lt;span class="dot"&gt;&lt;/span&gt;LIVE ${s==='HT'?'HT':(f.fixture.status.elapsed||'')+"'"}&lt;/span&gt;`;
+  if(L)st=`<span class="lv"><span class="dot"></span>LIVE ${s==='HT'?'HT':(f.fixture.status.elapsed||'')+"'"}</span>`;
   else if(F)st=t('ft');
   else{
     const m=Math.round((new Date(f.fixture.date)-Date.now())/6e4);
-    st=(s==='NS'&amp;&amp;m&gt;0)?`${t('starts_in')} `+(m&gt;=1440?Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h':m&gt;=60?Math.floor(m/60)+'h '+m%60+'m':m+'m'):esc(f.fixture.status.long);
+    st=(s==='NS'&&m>0)?`${t('starts_in')} `+(m>=1440?Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h':m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m'):esc(f.fixture.status.long);
   }
-  b.innerHTML=`&lt;div class="mh"&gt;&lt;div class="mut" style="margin-bottom:8px"&gt;${esc(f.league.name)} · ${esc(f.league.round||'')}&lt;/div&gt;&lt;div class="row"&gt;${T(f.teams.home)}&lt;div&gt;&lt;div class="big ${L?'lv':''}"&gt;${score}&lt;/div&gt;&lt;div class="st"&gt;${st}&lt;/div&gt;&lt;/div&gt;${T(f.teams.away)}&lt;/div&gt;&lt;div class="mut" style="margin-top:10px;font-size:12px"&gt;${new Date(f.fixture.date).toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})}${f.fixture.venue?.name?' · '+esc(f.fixture.venue.name):''}&lt;/div&gt;
-  &lt;div style="display:flex;gap:8px;justify-content:center;margin-top:10px"&gt;
-    &lt;button class="chip" id="shBtn"&gt;${t('share')}&lt;/button&gt;
-    ${L?'&lt;button class="chip" id="rl"&gt;↻ Refresh&lt;/button&gt;':''}
-  &lt;/div&gt;&lt;/div&gt;
-  &lt;div class="tabs"&gt;&lt;button class="on" data-k="s"&gt;${t('summary')}&lt;/button&gt;&lt;button data-k="t"&gt;${t('stats')}&lt;/button&gt;&lt;button data-k="l"&gt;${t('lineups')}&lt;/button&gt;&lt;button data-k="h"&gt;${t('h2h')}&lt;/button&gt;&lt;button data-k="v"&gt;${t('stream')}${getStream(f.fixture.id)?' 📺':''}&lt;/button&gt;&lt;/div&gt;&lt;div id="mc"&gt;&lt;/div&gt;`;
+  b.innerHTML=`<div class="mh"><div class="mut" style="margin-bottom:8px">${esc(f.league.name)} · ${esc(f.league.round||'')}</div><div class="row">${T(f.teams.home)}<div><div class="big ${L?'lv':''}">${score}</div><div class="st">${st}</div></div>${T(f.teams.away)}</div><div class="mut" style="margin-top:10px;font-size:12px">${new Date(f.fixture.date).toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})}${f.fixture.venue?.name?' · '+esc(f.fixture.venue.name):''}</div>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+    <button class="chip" id="shBtn">${t('share')}</button>
+    ${L?'<button class="chip" id="rl">↻ Refresh</button>':''}
+  </div></div>
+  <div class="tabs"><button class="on" data-k="s">${t('summary')}</button><button data-k="t">${t('stats')}</button><button data-k="l">${t('lineups')}</button><button data-k="h">${t('h2h')}</button><button data-k="v">${t('stream')}${getStream(f.fixture.id)?' 📺':''}</button></div><div id="mc"></div>`;
   
   const rl=b.querySelector('#rl');if(rl)rl.onclick=reload;
   const shBtn=b.querySelector('#shBtn');
-  if(shBtn)shBtn.onclick=()=&gt;{
+  if(shBtn)shBtn.onclick=()=>{
     const shareData={title:`${f.teams.home.name} vs ${f.teams.away.name}`,text:`Follow ${f.teams.home.name} vs ${f.teams.away.name} live on Football Live!`,url:window.location.href};
-    if(navigator.share)navigator.share(shareData).catch(()=&gt;{});
+    if(navigator.share)navigator.share(shareData).catch(()=>{});
     else{navigator.clipboard?.writeText(window.location.href);toast('Link copied to clipboard! 📋')}
   };
 
   const mc=b.querySelector('#mc'),tabs=[...b.querySelectorAll('.tabs button')];
-  const show=k=&gt;{
-    tabs.forEach(x=&gt;x.classList.toggle('on',x.dataset.k===k));
+  const show=k=>{
+    tabs.forEach(x=>x.classList.toggle('on',x.dataset.k===k));
     if(k==='s')mc.innerHTML=evHtml(f);
     else if(k==='t')mc.innerHTML=statsHtml(f);
     else if(k==='l')lineupInto(mc,f);
     else if(k==='h')h2hInto(mc,f);
     else streamInto(mc,f);
   };
-  tabs.forEach(x=&gt;x.onclick=()=&gt;show(x.dataset.k));show('s');
+  tabs.forEach(x=>x.onclick=()=>show(x.dataset.k));show('s');
 }
 
 function evHtml(f){
   const ev=f.events||[];
   if(!ev.length)return empty('No events yet.');
-  return `&lt;div class="card"&gt;${ev.map((e,i)=&gt;{
+  return `<div class="card">${ev.map((e,i)=>{
     const home=e.team.id===f.teams.home.id;
     const ic=e.type==='Goal'?(e.detail==='Missed Penalty'?'❌':'⚽'):e.type==='Card'?(String(e.detail).includes('Red')?'🟥':'🟨'):e.type==='subst'?'🔁':'📺';
     const min=e.time.elapsed+(e.time.extra?'+'+e.time.extra:'');
-    return `&lt;div class="ev ${home?'':'aw'}" style="animation-delay:${Math.min(i,15)*45}ms"&gt;&lt;span class="min"&gt;${min}'&lt;/span&gt;&lt;span&gt;${ic}&lt;/span&gt;&lt;span&gt;${esc(e.player?.name||'')}${e.assist?.name?` &lt;small&gt;(${esc(e.assist.name)})&lt;/small&gt;`:''}&lt;small&gt; ${esc(e.detail||'')}&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;`;
-  }).join('')}&lt;/div&gt;`;
+    return `<div class="ev ${home?'':'aw'}" style="animation-delay:${Math.min(i,15)*45}ms"><span class="min">${min}'</span><span>${ic}</span><span>${esc(e.player?.name||'')}${e.assist?.name?` <small>(${esc(e.assist.name)})</small>`:''}<small> ${esc(e.detail||'')}</small></span></div>`;
+  }).join('')}</div>`;
 }
 
 function statsHtml(f){
   const s=f.statistics||[];
-  if(s.length&lt;2)return empty('No statistics for this match.');
-  return `&lt;div class="card" style="padding:4px 14px 14px"&gt;${s[0].statistics.map((x,i)=&gt;{
+  if(s.length<2)return empty('No statistics for this match.');
+  return `<div class="card" style="padding:4px 14px 14px">${s[0].statistics.map((x,i)=>{
     const o=s[1].statistics[i]?.value,a=num(x.value),c=num(o),t=(a+c)||1;
-    return `&lt;div class="stl"&gt;&lt;b&gt;${esc(x.value??0)}&lt;/b&gt;&lt;span class="mut"&gt;${esc(x.type)}&lt;/span&gt;&lt;b&gt;${esc(o??0)}&lt;/b&gt;&lt;/div&gt;&lt;div class="bg"&gt;&lt;i style="width:${a/t*100}%"&gt;&lt;/i&gt;&lt;i class="b" style="width:${c/t*100}%"&gt;&lt;/i&gt;&lt;/div&gt;`;
-  }).join('')}&lt;/div&gt;`;
+    return `<div class="stl"><b>${esc(x.value??0)}</b><span class="mut">${esc(x.type)}</span><b>${esc(o??0)}</b></div><div class="bg"><i style="width:${a/t*100}%"></i><i class="b" style="width:${c/t*100}%"></i></div>`;
+  }).join('')}</div>`;
 }
 
 async function h2hInto(el,f){
   el.innerHTML=skel();
   try{
     const hId=f.teams.home.id,aId=f.teams.away.id;
-    const r=await api(`/fixtures/headtohead?h2h=${hId}-${aId}&amp;last=10`,86400);
+    const r=await api(`/fixtures/headtohead?h2h=${hId}-${aId}&last=10`,86400);
     if(!r||!r.length){el.innerHTML=empty('No past matches found between these teams.');return}
     let hWins=0,aWins=0,draws=0;
-    r.forEach(m=&gt;{
+    r.forEach(m=>{
       const hg=m.goals.home??0,ag=m.goals.away??0;
       if(hg===ag)draws++;
-      else if((m.teams.home.id===hId&amp;&amp;hg&gt;ag)||(m.teams.away.id===hId&amp;&amp;ag&gt;hg))hWins++;
+      else if((m.teams.home.id===hId&&hg>ag)||(m.teams.away.id===hId&&ag>hg))hWins++;
       else aWins++;
     });
     const total=r.length||1;
     const hp=Math.round((hWins/total)*100),dp=Math.round((draws/total)*100),ap=100-hp-dp;
 
     el.innerHTML=`
-    &lt;div class="card" style="padding:14px;text-align:center"&gt;
-      &lt;b&gt;Head-to-Head (${r.length} past games)&lt;/b&gt;
-      &lt;div class="h2hbar"&gt;
-        &lt;div class="h2h-w1" style="width:${hp}%" title="${hWins} Wins"&gt;&lt;/div&gt;
-        &lt;div class="h2h-d" style="width:${dp}%" title="${draws} Draws"&gt;&lt;/div&gt;
-        &lt;div class="h2h-w2" style="width:${ap}%" title="${aWins} Wins"&gt;&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class="h2h-lbl"&gt;
-        &lt;span style="color:var(--g)"&gt;${esc(f.teams.home.name)}: ${hWins}W&lt;/span&gt;
-        &lt;span style="color:var(--mut)"&gt;Draws: ${draws}&lt;/span&gt;
-        &lt;span style="color:#4da3ff"&gt;${esc(f.teams.away.name)}: ${aWins}W&lt;/span&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;h3 class="sec"&gt;Previous Matches&lt;/h3&gt;
-    &lt;div class="card"&gt;${r.map(row).join('')}&lt;/div&gt;`;
+    <div class="card" style="padding:14px;text-align:center">
+      <b>Head-to-Head (${r.length} past games)</b>
+      <div class="h2hbar">
+        <div class="h2h-w1" style="width:${hp}%" title="${hWins} Wins"></div>
+        <div class="h2h-d" style="width:${dp}%" title="${draws} Draws"></div>
+        <div class="h2h-w2" style="width:${ap}%" title="${aWins} Wins"></div>
+      </div>
+      <div class="h2h-lbl">
+        <span style="color:var(--g)">${esc(f.teams.home.name)}: ${hWins}W</span>
+        <span style="color:var(--mut)">Draws: ${draws}</span>
+        <span style="color:#4da3ff">${esc(f.teams.away.name)}: ${aWins}W</span>
+      </div>
+    </div>
+    <h3 class="sec">Previous Matches</h3>
+    <div class="card">${r.map(row).join('')}</div>`;
   }catch(e){el.innerHTML=errBox(e)}
 }
 
-const pcard=(x,i)=&gt;`&lt;div class="pc" data-pl="${x.id}" data-name="${esc(x.name)}" style="animation-delay:${Math.min(i,24)*30}ms"&gt;&lt;span class="no"&gt;${x.number??''}&lt;/span&gt;${ph(x.photo||face(x.id))}&lt;b&gt;${esc(x.name)}&lt;/b&gt;&lt;small&gt;${x.age?x.age+' y':'&amp;nbsp;'}&lt;/small&gt;&lt;/div&gt;`;
+const pcard=(x,i)=>`<div class="pc" data-pl="${x.id}" data-name="${esc(x.name)}" style="animation-delay:${Math.min(i,24)*30}ms"><span class="no">${x.number??''}</span>${ph(x.photo||face(x.id))}<b>${esc(x.name)}</b><small>${x.age?x.age+' y':'&nbsp;'}</small></div>`;
 function lineupInto(el,f){
   const l=f.lineups||[];
   if(!l.length){el.innerHTML=empty('Lineups are not available yet.');return}
   let cur=0;
-  const draw=()=&gt;{
+  const draw=()=>{
     const t=l[cur];
     let pitch;
-    if(t.startXI.every(x=&gt;x.player.grid)){
+    if(t.startXI.every(x=>x.player.grid)){
       const rows={};
-      t.startXI.forEach(x=&gt;{const [r,c]=x.player.grid.split(':').map(Number);(rows[r]=rows[r]||[]).push({x,c})});
-      pitch=`&lt;div class="pitch"&gt;${Object.keys(rows).map(Number).sort((a,b)=&gt;a-b).map(r=&gt;`&lt;div class="pr"&gt;${rows[r].sort((a,b)=&gt;a.c-b.c).map(({x},i)=&gt;`&lt;div class="pp" data-pl="${x.player.id}" data-name="${esc(x.player.name)}" style="animation-delay:${r*90+i*40}ms"&gt;${ph(face(x.player.id))}&lt;em&gt;${x.player.number??''} ${esc(shortN(x.player.name))}&lt;/em&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;`).join('')}&lt;/div&gt;`;
-    }else pitch=`&lt;div class="card"&gt;&lt;div class="pg"&gt;${t.startXI.map((x,i)=&gt;pcard({id:x.player.id,name:x.player.name,number:x.player.number},i)).join('')}&lt;/div&gt;&lt;/div&gt;`;
-    el.innerHTML=`&lt;div class="tabs" style="margin-top:0"&gt;${l.map((x,i)=&gt;`&lt;button data-i="${i}" class="${i===cur?'on':''}"&gt;${esc(x.team.name)}&lt;/button&gt;`).join('')}&lt;/div&gt;
-    &lt;p class="mut" style="margin:0 2px 8px"&gt;Formation: &lt;b style="color:var(--g)"&gt;${esc(t.formation||'-')}&lt;/b&gt; · Coach: ${esc(t.coach?.name||'-')}&lt;/p&gt;${pitch}
-    &lt;h3 class="sec"&gt;Substitutes&lt;/h3&gt;&lt;div class="card"&gt;&lt;div class="pg"&gt;${t.substitutes.map((x,i)=&gt;pcard({id:x.player.id,name:x.player.name,number:x.player.number},i)).join('')}&lt;/div&gt;&lt;/div&gt;`;
-    el.querySelectorAll('.tabs button').forEach(b=&gt;b.onclick=()=&gt;{cur=+b.dataset.i;draw()});
+      t.startXI.forEach(x=>{const [r,c]=x.player.grid.split(':').map(Number);(rows[r]=rows[r]||[]).push({x,c})});
+      pitch=`<div class="pitch">${Object.keys(rows).map(Number).sort((a,b)=>a-b).map(r=>`<div class="pr">${rows[r].sort((a,b)=>a.c-b.c).map(({x},i)=>`<div class="pp" data-pl="${x.player.id}" data-name="${esc(x.player.name)}" style="animation-delay:${r*90+i*40}ms">${ph(face(x.player.id))}<em>${x.player.number??''} ${esc(shortN(x.player.name))}</em></div>`).join('')}</div>`).join('')}</div>`;
+    }else pitch=`<div class="card"><div class="pg">${t.startXI.map((x,i)=>pcard({id:x.player.id,name:x.player.name,number:x.player.number},i)).join('')}</div></div>`;
+    el.innerHTML=`<div class="tabs" style="margin-top:0">${l.map((x,i)=>`<button data-i="${i}" class="${i===cur?'on':''}">${esc(x.team.name)}</button>`).join('')}</div>
+    <p class="mut" style="margin:0 2px 8px">Formation: <b style="color:var(--g)">${esc(t.formation||'-')}</b> · Coach: ${esc(t.coach?.name||'-')}</p>${pitch}
+    <h3 class="sec">Substitutes</h3><div class="card"><div class="pg">${t.substitutes.map((x,i)=>pcard({id:x.player.id,name:x.player.name,number:x.player.number},i)).join('')}</div></div>`;
+    el.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});
   };
   draw();
 }
@@ -769,12 +626,12 @@ function streamInto(el,f){
   const id=f.fixture.id,u=getStream(id);
   if(u){
     const isH=/\.m3u8(\?|$)/i.test(u);
-    el.innerHTML=`&lt;div class="vid"&gt;${isH?'&lt;video controls playsinline autoplay muted&gt;&lt;/video&gt;':`&lt;iframe src="${esc(u)}" allowfullscreen allow="autoplay;fullscreen;picture-in-picture;encrypted-media"&gt;&lt;/iframe&gt;`}&lt;/div&gt;
-    &lt;p class="mut" style="font-size:12px;margin-top:8px"&gt;Playing legal stream · ${STREAMS[id]?'Global stream':'Saved on this phone'}&lt;/p&gt;
-    ${STREAMS[id]?'':'&lt;button class="chip" id="rm" style="margin-top:6px"&gt;🗑 Remove my link&lt;/button&gt;'}`;
+    el.innerHTML=`<div class="vid">${isH?'<video controls playsinline autoplay muted></video>':`<iframe src="${esc(u)}" allowfullscreen allow="autoplay;fullscreen;picture-in-picture;encrypted-media"></iframe>`}</div>
+    <p class="mut" style="font-size:12px;margin-top:8px">Playing legal stream · ${STREAMS[id]?'Global stream':'Saved on this phone'}</p>
+    ${STREAMS[id]?'':'<button class="chip" id="rm" style="margin-top:6px">🗑 Remove my link</button>'}`;
     const v=el.querySelector('video');if(v)hls(v,u);
     const rm=el.querySelector('#rm');
-    if(rm)rm.onclick=()=&gt;{const m=myStreams();delete m[id];store.set('fl_streams',m);toast('Link removed');streamInto(el,f)};
+    if(rm)rm.onclick=()=>{const m=myStreams();delete m[id];store.set('fl_streams',m);toast('Link removed');streamInto(el,f)};
     return;
   }
 
@@ -782,32 +639,32 @@ function streamInto(el,f){
   const ytSearch=encodeURIComponent(hName+' vs '+aName+' highlights official');
 
   el.innerHTML=`
-  &lt;div class="nostream"&gt;
+  <div class="nostream">
     📡
-    &lt;h3&gt;${t('where_watch')}&lt;/h3&gt;
-    &lt;p class="mut" style="font-size:12px"&gt;Match ID: &lt;b&gt;${id}&lt;/b&gt;&lt;/p&gt;
-  &lt;/div&gt;
+    <h3>${t('where_watch')}</h3>
+    <p class="mut" style="font-size:12px">Match ID: <b>${id}</b></p>
+  </div>
 
-  &lt;div style="display:flex;flex-direction:column;gap:9px;margin:14px 0"&gt;
-    &lt;a class="btn" style="background:linear-gradient(135deg,#ff0055,#c70039);color:#fff" target="_blank" rel="noopener" href="https://www.1001.tv"&gt;
+  <div style="display:flex;flex-direction:column;gap:9px;margin:14px 0">
+    <a class="btn" style="background:linear-gradient(135deg,#ff0055,#c70039);color:#fff" target="_blank" rel="noopener" href="https://www.1001.tv">
       ${t('watch_1001')}
-    &lt;/a&gt;
-    &lt;a class="btn" style="background:linear-gradient(135deg,#5c2d91,#3d1763);color:#fff" target="_blank" rel="noopener" href="https://www.beinsports.com/ar-mena"&gt;
+    </a>
+    <a class="btn" style="background:linear-gradient(135deg,#5c2d91,#3d1763);color:#fff" target="_blank" rel="noopener" href="https://www.beinsports.com/ar-mena">
       ${t('watch_bein')}
-    &lt;/a&gt;
-    &lt;a class="btn" style="background:linear-gradient(135deg,#cc0000,#8f0000);color:#fff" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${ytSearch}"&gt;
+    </a>
+    <a class="btn" style="background:linear-gradient(135deg,#cc0000,#8f0000);color:#fff" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${ytSearch}">
       ${t('watch_yt')}
-    &lt;/a&gt;
-  &lt;/div&gt;
+    </a>
+  </div>
 
-  &lt;div class="card" style="padding:14px;margin-top:14px"&gt;
-    &lt;b&gt;${t('custom_stream')}&lt;/b&gt;
-    &lt;p class="mut" style="font-size:12px;margin:4px 0 10px"&gt;Paste your own YouTube embed or .m3u8 video URL below (saved on this phone):&lt;/p&gt;
-    &lt;input id="su" type="text" placeholder="https://..." autocapitalize="off" autocorrect="off"&gt;
-    &lt;button class="btn" id="ss" style="width:100%;margin-top:10px"&gt;${t('save_play')}&lt;/button&gt;
-  &lt;/div&gt;`;
+  <div class="card" style="padding:14px;margin-top:14px">
+    <b>${t('custom_stream')}</b>
+    <p class="mut" style="font-size:12px;margin:4px 0 10px">Paste your own YouTube embed or .m3u8 video URL below (saved on this phone):</p>
+    <input id="su" type="text" placeholder="https://..." autocapitalize="off" autocorrect="off">
+    <button class="btn" id="ss" style="width:100%;margin-top:10px">${t('save_play')}</button>
+  </div>`;
 
-  el.querySelector('#ss').onclick=()=&gt;{
+  el.querySelector('#ss').onclick=()=>{
     const e=toEmbed(el.querySelector('#su').value);
     if(!e){toast('Link must start with https://');return}
     const m=myStreams();m[id]=e;store.set('fl_streams',m);toast(t('saved'));streamInto(el,f);
@@ -815,99 +672,99 @@ function streamInto(el,f){
 }
 
 function openTeam(id,name,lg){
-  push(name||'Club',(b,alive)=&gt;{
-    b.innerHTML=`&lt;div class="thead"&gt;${logo(lg)}&lt;h2&gt;${esc(name)}&lt;/h2&gt;&lt;button class="star" id="fv"&gt;${isFav(id)?'★':'☆'}&lt;/button&gt;&lt;/div&gt;
-    &lt;div id="teamForm" style="margin-bottom:8px"&gt;&lt;/div&gt;
-    &lt;div class="tabs"&gt;&lt;button class="on" data-k="m"&gt;Matches&lt;/button&gt;&lt;button data-k="s"&gt;Squad&lt;/button&gt;&lt;/div&gt;&lt;div id="tc"&gt;${skel()}&lt;/div&gt;`;
+  push(name||'Club',(b,alive)=>{
+    b.innerHTML=`<div class="thead">${logo(lg)}<h2>${esc(name)}</h2><button class="star" id="fv">${isFav(id)?'★':'☆'}</button></div>
+    <div id="teamForm" style="margin-bottom:8px"></div>
+    <div class="tabs"><button class="on" data-k="m">Matches</button><button data-k="s">Squad</button></div><div id="tc">${skel()}</div>`;
     const tc=b.querySelector('#tc'),tabs=[...b.querySelectorAll('.tabs button')];
-    b.querySelector('#fv').onclick=e=&gt;{toggleFav({id,name,logo:lg});e.target.textContent=isFav(id)?'★':'☆';toast(isFav(id)?'Added to favorites ⭐':'Removed')};
-    const show=async k=&gt;{
-      tabs.forEach(x=&gt;x.classList.toggle('on',x.dataset.k===k));tc.innerHTML=skel();
+    b.querySelector('#fv').onclick=e=>{toggleFav({id,name,logo:lg});e.target.textContent=isFav(id)?'★':'☆';toast(isFav(id)?'Added to favorites ⭐':'Removed')};
+    const show=async k=>{
+      tabs.forEach(x=>x.classList.toggle('on',x.dataset.k===k));tc.innerHTML=skel();
       try{const h=k==='m'?await teamMatches(id,b):await squad(id);if(alive())tc.innerHTML=h}catch(e){if(alive())tc.innerHTML=errBox(e)}
     };
-    tabs.forEach(x=&gt;x.onclick=()=&gt;show(x.dataset.k));show('m');
+    tabs.forEach(x=>x.onclick=()=>show(x.dataset.k));show('m');
   });
 }
 
 async function teamMatches(id,parentEl){
-  const r=await api(`/fixtures?team=${id}&amp;season=${S.season}`,3600);
-  const up=r.filter(f=&gt;['NS','TBD'].includes(f.fixture.status.short)).sort((a,b)=&gt;a.fixture.timestamp-b.fixture.timestamp).slice(0,5);
-  const dn=r.filter(f=&gt;FIN.has(f.fixture.status.short)).sort((a,b)=&gt;b.fixture.timestamp-a.fixture.timestamp).slice(0,10);
+  const r=await api(`/fixtures?team=${id}&season=${S.season}`,3600);
+  const up=r.filter(f=>['NS','TBD'].includes(f.fixture.status.short)).sort((a,b)=>a.fixture.timestamp-b.fixture.timestamp).slice(0,5);
+  const dn=r.filter(f=>FIN.has(f.fixture.status.short)).sort((a,b)=>b.fixture.timestamp-a.fixture.timestamp).slice(0,10);
   
-  if(dn.length &amp;&amp; parentEl){
+  if(dn.length && parentEl){
     const formEl=parentEl.querySelector('#teamForm');
     if(formEl){
-      const last5=dn.slice(0,5).map(m=&gt;{
+      const last5=dn.slice(0,5).map(m=>{
         const isH=m.teams.home.id===id;
         const myG=isH?m.goals.home:m.goals.away,oppG=isH?m.goals.away:m.goals.home;
-        const res=myG&gt;oppG?'W':myG===oppG?'D':'L';
-        return `&lt;span class="form-pill fp-${res}"&gt;${res}&lt;/span&gt;`;
+        const res=myG>oppG?'W':myG===oppG?'D':'L';
+        return `<span class="form-pill fp-${res}">${res}</span>`;
       }).reverse().join('');
-      formEl.innerHTML=`&lt;div style="display:flex;align-items:center;gap:6px"&gt;&lt;span class="mut" style="font-size:12px"&gt;Recent Form:&lt;/span&gt;&lt;div class="form-pills"&gt;${last5}&lt;/div&gt;&lt;/div&gt;`;
+      formEl.innerHTML=`<div style="display:flex;align-items:center;gap:6px"><span class="mut" style="font-size:12px">Recent Form:</span><div class="form-pills">${last5}</div></div>`;
     }
   }
 
-  if(!up.length&amp;&amp;!dn.length)return empty('No matches found for this season. Try another season in ⚙️.');
-  return (up.length?`&lt;h3 class="sec"&gt;Upcoming&lt;/h3&gt;&lt;div class="card"&gt;${up.map(row).join('')}&lt;/div&gt;`:'')+(dn.length?`&lt;h3 class="sec"&gt;Recent results&lt;/h3&gt;&lt;div class="card"&gt;${dn.map(row).join('')}&lt;/div&gt;`:'');
+  if(!up.length&&!dn.length)return empty('No matches found for this season. Try another season in ⚙️.');
+  return (up.length?`<h3 class="sec">Upcoming</h3><div class="card">${up.map(row).join('')}</div>`:'')+(dn.length?`<h3 class="sec">Recent results</h3><div class="card">${dn.map(row).join('')}</div>`:'');
 }
 
 async function squad(id){
   const r=await api(`/players/squads?team=${id}`,86400);
   const p=r[0]?.players||[];
   if(!p.length)return empty('Squad not available.');
-  const by={};p.forEach(x=&gt;(by[x.position]=by[x.position]||[]).push(x));
+  const by={};p.forEach(x=>(by[x.position]=by[x.position]||[]).push(x));
   const ic={Goalkeeper:'🧤',Defender:'🛡️',Midfielder:'🎯',Attacker:'⚡'};
-  return ['Goalkeeper','Defender','Midfielder','Attacker'].filter(k=&gt;by[k]).map(k=&gt;`&lt;div class="card"&gt;&lt;div class="lh"&gt;&lt;span&gt;${ic[k]} ${k}s&lt;/span&gt;&lt;small&gt;${by[k].length}&lt;/small&gt;&lt;/div&gt;&lt;div class="pg"&gt;${by[k].map(pcard).join('')}&lt;/div&gt;&lt;/div&gt;`).join('');
+  return ['Goalkeeper','Defender','Midfielder','Attacker'].filter(k=>by[k]).map(k=>`<div class="card"><div class="lh"><span>${ic[k]} ${k}s</span><small>${by[k].length}</small></div><div class="pg">${by[k].map(pcard).join('')}</div></div>`).join('');
 }
 
 function openPlayer(id,name){
-  push(name||'Player',async(b,alive)=&gt;{
+  push(name||'Player',async(b,alive)=>{
     b.innerHTML=skel();
     try{
-      const r=await api(`/players?id=${id}&amp;season=${S.season}`,86400);
+      const r=await api(`/players?id=${id}&season=${S.season}`,86400);
       if(!alive())return;
       const p=r[0];
       if(!p){b.innerHTML=empty('No data for this player in this season. Try another season in ⚙️.');return}
-      const i=p.player,tile=(v,l,d)=&gt;`&lt;div class="tile" style="animation-delay:${d*40}ms"&gt;&lt;b&gt;${v}&lt;/b&gt;&lt;small&gt;${l}&lt;/small&gt;&lt;/div&gt;`;
-      b.innerHTML=`&lt;div class="phero"&gt;${ph(i.photo||face(id))}&lt;h2&gt;${esc(i.name)}&lt;/h2&gt;&lt;div class="mut"&gt;${esc(i.nationality||'')}${i.age?' · '+i.age+' years':''}${i.height?' · '+esc(i.height):''}${i.weight?' · '+esc(i.weight):''}&lt;/div&gt;&lt;/div&gt;`+
-      ((p.statistics||[]).map(s=&gt;{
+      const i=p.player,tile=(v,l,d)=>`<div class="tile" style="animation-delay:${d*40}ms"><b>${v}</b><small>${l}</small></div>`;
+      b.innerHTML=`<div class="phero">${ph(i.photo||face(id))}<h2>${esc(i.name)}</h2><div class="mut">${esc(i.nationality||'')}${i.age?' · '+i.age+' years':''}${i.height?' · '+esc(i.height):''}${i.weight?' · '+esc(i.weight):''}</div></div>`+
+      ((p.statistics||[]).map(s=>{
         const g=s.games||{},go=s.goals||{},c=s.cards||{};
-        return `&lt;div class="card"&gt;&lt;div class="lh"&gt;${logo(s.team?.logo)}&lt;span&gt;${esc(s.team?.name||'')}&lt;/span&gt;&lt;small&gt;${esc(s.league?.name||'')}&lt;/small&gt;&lt;/div&gt;&lt;div class="tg"&gt;${tile(g.appearences??0,'Apps',0)}${tile(go.total??0,'Goals',1)}${tile(go.assists??0,'Assists',2)}${tile(g.rating?(+g.rating).toFixed(1):'-','Rating',3)}${tile(g.minutes??0,'Minutes',4)}${tile((c.yellow??0)+' / '+(c.red??0),'Yellow / Red',5)}&lt;/div&gt;&lt;/div&gt;`;
+        return `<div class="card"><div class="lh">${logo(s.team?.logo)}<span>${esc(s.team?.name||'')}</span><small>${esc(s.league?.name||'')}</small></div><div class="tg">${tile(g.appearences??0,'Apps',0)}${tile(go.total??0,'Goals',1)}${tile(go.assists??0,'Assists',2)}${tile(g.rating?(+g.rating).toFixed(1):'-','Rating',3)}${tile(g.minutes??0,'Minutes',4)}${tile((c.yellow??0)+' / '+(c.red??0),'Yellow / Red',5)}</div></div>`;
       }).join('')||empty('No statistics for this season.'));
     }catch(e){if(alive())b.innerHTML=errBox(e)}
   });
 }
 
 function openSearch(){
-  push(t('search_ph'),b=&gt;{
-    b.innerHTML=`&lt;div class="sbox"&gt;&lt;input id="q" type="text" placeholder="${t('search_ph')}" enterkeyhint="search"&gt;&lt;button class="btn" id="go"&gt;${t('go')}&lt;/button&gt;&lt;/div&gt;&lt;div id="sr"&gt;&lt;/div&gt;`;
+  push(t('search_ph'),b=>{
+    b.innerHTML=`<div class="sbox"><input id="q" type="text" placeholder="${t('search_ph')}" enterkeyhint="search"><button class="btn" id="go">${t('go')}</button></div><div id="sr"></div>`;
     const q=b.querySelector('#q'),sr=b.querySelector('#sr');
-    const run=async()=&gt;{
+    const run=async()=>{
       const v=q.value.trim();
-      if(v.length&lt;3){sr.innerHTML=empty('Type at least 3 letters.');return}
-      const lg=LEAGUES.filter(x=&gt;x.n.toLowerCase().includes(v.toLowerCase()));
-      let h=lg.length?`&lt;div class="card"&gt;${lg.map(x=&gt;`&lt;div class="li" data-lg="${x.id}"&gt;🏆 ${esc(x.n)}&lt;/div&gt;`).join('')}&lt;/div&gt;`:'';
+      if(v.length<3){sr.innerHTML=empty('Type at least 3 letters.');return}
+      const lg=LEAGUES.filter(x=>x.n.toLowerCase().includes(v.toLowerCase()));
+      let h=lg.length?`<div class="card">${lg.map(x=>`<div class="li" data-lg="${x.id}">🏆 ${esc(x.n)}</div>`).join('')}</div>`:'';
       sr.innerHTML=h+skel();
       try{
         const r=await api('/teams?search='+encodeURIComponent(v),3600);
-        h+=r.length?`&lt;div class="card"&gt;${r.slice(0,25).map(x=&gt;`&lt;div class="li" ${attrT(x.team)}&gt;${logo(x.team.logo)}&lt;span&gt;${esc(x.team.name)}&lt;/span&gt;&lt;small style="margin-left:auto"&gt;${esc(x.team.country||'')}&lt;/small&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;`:(lg.length?'':empty('Nothing found.'));
+        h+=r.length?`<div class="card">${r.slice(0,25).map(x=>`<div class="li" ${attrT(x.team)}>${logo(x.team.logo)}<span>${esc(x.team.name)}</span><small style="margin-left:auto">${esc(x.team.country||'')}</small></div>`).join('')}</div>`:(lg.length?'':empty('Nothing found.'));
         sr.innerHTML=h;
       }catch(e){sr.innerHTML=h+errBox(e)}
     };
-    b.querySelector('#go').onclick=run;q.onkeydown=e=&gt;{if(e.key==='Enter')run()};setTimeout(()=&gt;q.focus(),400);
+    b.querySelector('#go').onclick=run;q.onkeydown=e=>{if(e.key==='Enter')run()};setTimeout(()=>q.focus(),400);
   });
 }
 
 function openLangPicker(){
-  push('Language / زمان / اللغة',b=&gt;{
+  push('Language / زمان / اللغة',b=>{
     b.innerHTML=`
-    &lt;div class="card"&gt;
-      &lt;div class="li" data-setlang="en" style="cursor:pointer"&gt;&lt;b&gt;🇬🇧 English&lt;/b&gt; ${curLang==='en'?'&lt;span style="margin-left:auto;color:var(--g)"&gt;✓&lt;/span&gt;':''}&lt;/div&gt;
-      &lt;div class="li" data-setlang="ku" style="cursor:pointer"&gt;&lt;b&gt;☀️ کوردی (Badîni)&lt;/b&gt; ${curLang==='ku'?'&lt;span style="margin-left:auto;color:var(--g)"&gt;✓&lt;/span&gt;':''}&lt;/div&gt;
-      &lt;div class="li" data-setlang="ar" style="cursor:pointer"&gt;&lt;b&gt;🇮🇶 العربية&lt;/b&gt; ${curLang==='ar'?'&lt;span style="margin-left:auto;color:var(--g)"&gt;✓&lt;/span&gt;':''}&lt;/div&gt;
-    &lt;/div&gt;`;
-    b.querySelectorAll('[data-setlang]').forEach(el=&gt;{
-      el.onclick=()=&gt;{
+    <div class="card">
+      <div class="li" data-setlang="en" style="cursor:pointer"><b>🇬🇧 English</b> ${curLang==='en'?'<span style="margin-left:auto;color:var(--g)">✓</span>':''}</div>
+      <div class="li" data-setlang="ku" style="cursor:pointer"><b>☀️ کوردی (Badîni)</b> ${curLang==='ku'?'<span style="margin-left:auto;color:var(--g)">✓</span>':''}</div>
+      <div class="li" data-setlang="ar" style="cursor:pointer"><b>🇮🇶 العربية</b> ${curLang==='ar'?'<span style="margin-left:auto;color:var(--g)">✓</span>':''}</div>
+    </div>`;
+    b.querySelectorAll('[data-setlang]').forEach(el=>{
+      el.onclick=()=>{
         curLang=el.dataset.setlang;
         localStorage.setItem('fl_lang',curLang);
         closeAll();
@@ -919,25 +776,25 @@ function openLangPicker(){
 }
 
 function openSettings(){
-  push(t('settings'),b=&gt;{
-    const yrs=[];for(let y=defSeason()+1;y&gt;=2019;y--)yrs.push(y);
-    b.innerHTML=`&lt;label&gt;API-Football key&lt;/label&gt;&lt;input id="k" type="password" placeholder="Paste your key" value="${esc(localStorage.getItem('fl_key')||'')}"&gt;
-    &lt;label&gt;Season (free plan usually allows 2021–2023)&lt;/label&gt;&lt;select id="se"&gt;${yrs.map(y=&gt;`&lt;option value="${y}" ${y===S.season?'selected':''}&gt;${y}/${y+1}&lt;/option&gt;`).join('')}&lt;/select&gt;
-    &lt;label&gt;Server URL (optional, for a hidden-key server later)&lt;/label&gt;&lt;input id="ba" type="text" placeholder="leave empty" value="${esc(localStorage.getItem('fl_base')||'')}"&gt;
-    &lt;p class="mut"&gt;Requests left today: &lt;b style="color:var(--g)"&gt;${localStorage.getItem('fl_rem')??'unknown'}&lt;/b&gt;&lt;/p&gt;
-    &lt;button class="btn" id="sv" style="width:100%"&gt;${t('save')}&lt;/button&gt;
-    &lt;button class="chip" id="cc" style="width:100%;margin-top:12px;padding:12px"&gt;${t('clear_cache')}&lt;/button&gt;
-    &lt;button class="chip" id="cs" style="width:100%;margin-top:10px;padding:12px"&gt;Remove my saved stream links&lt;/button&gt;
-    &lt;p class="mut" style="font-size:12px;margin-top:18px"&gt;Your key stays only on this phone. Streams: only legally licensed ones can be shown.&lt;/p&gt;`;
-    b.querySelector('#sv').onclick=()=&gt;{
+  push(t('settings'),b=>{
+    const yrs=[];for(let y=defSeason()+1;y>=2019;y--)yrs.push(y);
+    b.innerHTML=`<label>API-Football key</label><input id="k" type="password" placeholder="Paste your key" value="${esc(localStorage.getItem('fl_key')||'')}">
+    <label>Season (free plan usually allows 2021–2023)</label><select id="se">${yrs.map(y=>`<option value="${y}" ${y===S.season?'selected':''}>${y}/${y+1}</option>`).join('')}</select>
+    <label>Server URL (optional, for a hidden-key server later)</label><input id="ba" type="text" placeholder="leave empty" value="${esc(localStorage.getItem('fl_base')||'')}">
+    <p class="mut">Requests left today: <b style="color:var(--g)">${localStorage.getItem('fl_rem')??'unknown'}</b></p>
+    <button class="btn" id="sv" style="width:100%">${t('save')}</button>
+    <button class="chip" id="cc" style="width:100%;margin-top:12px;padding:12px">${t('clear_cache')}</button>
+    <button class="chip" id="cs" style="width:100%;margin-top:10px;padding:12px">Remove my saved stream links</button>
+    <p class="mut" style="font-size:12px;margin-top:18px">Your key stays only on this phone. Streams: only legally licensed ones can be shown.</p>`;
+    b.querySelector('#sv').onclick=()=>{
       const k=b.querySelector('#k').value.trim(),base=b.querySelector('#ba').value.trim().replace(/\/$/,'');
       k?localStorage.setItem('fl_key',k):localStorage.removeItem('fl_key');
       base?localStorage.setItem('fl_base',base):localStorage.removeItem('fl_base');
       S.season=+b.querySelector('#se').value;localStorage.setItem('fl_season',S.season);
       closeAll();toast(t('saved'));render(true);
     };
-    b.querySelector('#cc').onclick=()=&gt;{Object.keys(localStorage).filter(k=&gt;k.startsWith('c:')).forEach(k=&gt;localStorage.removeItem(k));toast('Cache cleared')};
-    b.querySelector('#cs').onclick=()=&gt;{localStorage.removeItem('fl_streams');toast('Stream links removed')};
+    b.querySelector('#cc').onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith('c:')).forEach(k=>localStorage.removeItem(k));toast('Cache cleared')};
+    b.querySelector('#cs').onclick=()=>{localStorage.removeItem('fl_streams');toast('Stream links removed')};
   });
 }
 
@@ -949,7 +806,7 @@ function act(a){
   else if(a==='today'){S.date=ymd(new Date());render()}
   else if(a==='auto'){localStorage.setItem('fl_auto',localStorage.getItem('fl_auto')==='1'?'0':'1');render()}
 }
-document.addEventListener('click',e=&gt;{
+document.addEventListener('click',e=>{
   const el=e.target.closest('[data-t],[data-fx],[data-team],[data-pl],[data-lg],[data-lv],[data-act]');
   if(!el)return;const d=el.dataset;
   if(d.t){S.tab=d.t;closeAll();render();scrollTo(0,0)}
@@ -960,43 +817,11 @@ document.addEventListener('click',e=&gt;{
   else if(d.lv){S.lv=d.lv;render()}
   else if(d.act)act(d.act);
 });
-document.addEventListener('change',e=&gt;{if(e.target.id==='dt'&amp;&amp;e.target.value){S.date=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='dt'&&e.target.value){S.date=e.target.value;render()}});
 $('#bL').onclick=openLangPicker;$('#bS').onclick=openSearch;$('#bG').onclick=openSettings;
-setInterval(()=&gt;{if(S.tab==='live'&amp;&amp;localStorage.getItem('fl_auto')==='1'&amp;&amp;!document.hidden&amp;&amp;!stack.length)render(true)},60000);
+setInterval(()=>{if(S.tab==='live'&&localStorage.getItem('fl_auto')==='1'&&!document.hidden&&!stack.length)render(true)},60000);
 const app=$('#app');
 render();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-    <div class="card" style="margin-top: 20px;">
-      <h3>How to update on GitHub right now:</h3>
-      <ol>
-        <li>Open your repository on GitHub and tap <code>index.html</code>.</li>
-        <li>Tap the <strong>✏️ pencil icon</strong>.</li>
-        <li>Select everything currently in the file and delete it.</li>
-        <li>Paste this entire new code.</li>
-        <li>Tap <strong>Commit changes...</strong> and confirm.</li>
-        <li>Wait 1 minute, reload your site on Safari, and test:
-          <ul>
-            <li>The new <strong>TV Hub</strong> tab at the bottom.</li>
-            <li>The <strong>🌐</strong> button at the top to switch to <strong>Badîni Kurdish</strong> or <strong>Arabic</strong>.</li>
-            <li>Tap any match to see the <strong>H2H history</strong>, the visual <strong>lineups pitch</strong>, and the <strong>Share</strong> button.</li>
-          </ul>
-        </li>
-      </ol>
-    </div>
-  </div>
-
-  <script>
-    function copySource() {
-      const text = document.getElementById('sourceCode').textContent;
-      navigator.clipboard?.writeText(text).then(() => {
-        const btn = document.querySelector('.copy-btn');
-        btn.textContent = 'Copied ✓';
-        setTimeout(() => { btn.textContent = 'Copy Code'; }, 1500);
-      });
-    }
-  </script>
+</script>
 </body>
 </html>
