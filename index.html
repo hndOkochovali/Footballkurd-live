@@ -49,9 +49,8 @@ nav button.on::after{content:"";position:absolute;top:0;left:30%;right:30%;heigh
 .chip:active,.btn:active{transform:scale(.93)}
 .chip.on{background:linear-gradient(135deg,var(--g),#0fc77a);color:#04210f;border-color:var(--g);font-weight:700;box-shadow:0 0 14px rgba(23,224,107,.35)}
 .scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
-.btn{background:linear-gradient(135deg,var(--g),#0fc77a);color:#04210f;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:14px;transition:transform .15s;box-shadow:0 6px 18px rgba(23,224,107,.25)}
-a.btn{display:block;text-align:center;text-decoration:none;margin-top:12px}
-a.btn.alt{background:var(--card2);color:var(--txt);box-shadow:none;border:1px solid var(--line)}
+.btn{background:linear-gradient(135deg,var(--g),#0fc77a);color:#04210f;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:14px;transition:transform .15s;box-shadow:0 6px 18px rgba(23,224,107,.25);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+a.btn{display:block;text-align:center;text-decoration:none}
 .card{background:linear-gradient(180deg,var(--card),#0b1527);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}
 .card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(n+6){animation-delay:.3s}
 .lh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card2);font-weight:700}
@@ -130,7 +129,7 @@ td.rk{border-left:3px solid transparent;width:30px}
 .tile b{display:block;font-size:21px;color:var(--g)}.tile small{font-size:11px}
 .phero{text-align:center;padding:10px 0;animation:up .5s backwards}.phero .ph{width:120px;height:120px}.phero h2{margin:4px 0}
 
-.nostream{text-align:center;padding:30px 16px;background:var(--card);border:1px dashed var(--line);border-radius:16px;font-size:40px;animation:up .5s backwards}
+.nostream{text-align:center;padding:26px 14px;background:var(--card);border:1px dashed var(--line);border-radius:16px;font-size:36px;animation:up .5s backwards}
 .nostream h3{margin:8px 0 4px;font-size:17px}.nostream p{font-size:13px;color:var(--mut);margin:0 0 6px}
 .vid{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.5);animation:up .5s backwards}
 .vid iframe,.vid video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
@@ -164,9 +163,8 @@ label{display:block;margin:14px 0 6px;color:var(--mut);font-size:13px}
 <script>
 /* ===== SETTINGS YOU CAN EDIT ===== */
 const LEAGUES=[{id:39,n:'Premier League'},{id:140,n:'La Liga'},{id:78,n:'Bundesliga'},{id:135,n:'Serie A'},{id:61,n:'Ligue 1'},{id:2,n:'Champions League'},{id:3,n:'Europa League'},{id:1,n:'World Cup'},{id:253,n:'MLS'},{id:307,n:'Saudi Pro League'}];
-/* Streams for EVERYONE who opens the site. Only add links you have the legal right to show.
-   Example:  const STREAMS={ 1234567:'https://www.youtube.com/watch?v=ABC123', 7654321:'https://example.com/live.m3u8' };
-   (You can also paste a link inside the app, in a match's Stream tab. That one is saved only on your phone.) */
+/* Global streams for everyone: add legally licensed streams or your own embed links here.
+   Example: const STREAMS={ 1234567:'https://www.youtube.com/watch?v=ABC123' }; */
 const STREAMS={};
 /* ================================= */
 
@@ -183,7 +181,7 @@ const defSeason=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=6
 const S={tab:'live',date:ymd(new Date()),top:true,lg:39,lv:'table',season:+localStorage.getItem('fl_season')||defSeason()};
 let rid=0;
 
-/* ---------- API with cache ---------- */
+/* ---------- API with local cache ---------- */
 async function api(path,ttl=600,force=false){
   const base=localStorage.getItem('fl_base')||'https://v3.football.api-sports.io';
   const key=localStorage.getItem('fl_key')||'';
@@ -192,7 +190,7 @@ async function api(path,ttl=600,force=false){
   if(c&&!force&&Date.now()-c.t<ttl*1000)return c.d;
   let r;
   try{r=await fetch(base+path,{headers:key?{'x-apisports-key':key}:{}})}
-  catch(e){if(c)return c.d;throw new Error('No internet, or the request was blocked.')}
+  catch(e){if(c)return c.d;throw new Error('No internet, or request was blocked.')}
   const rem=r.headers.get('x-ratelimit-requests-remaining');if(rem!==null)localStorage.setItem('fl_rem',rem);
   const j=await r.json();
   const er=j.errors,em=Array.isArray(er)?er[0]:Object.values(er||{})[0];
@@ -403,23 +401,51 @@ function lineupInto(el,f){
   };
   draw();
 }
+
+/* ---------- stream into tab (with Iraq official broadcasters) ---------- */
 function streamInto(el,f){
   const id=f.fixture.id,u=getStream(id);
   if(u){
     const isH=/\.m3u8(\?|$)/i.test(u);
     el.innerHTML=`<div class="vid">${isH?'<video controls playsinline autoplay muted></video>':`<iframe src="${esc(u)}" allowfullscreen allow="autoplay;fullscreen;picture-in-picture;encrypted-media"></iframe>`}</div>
-    <p class="mut" style="font-size:12px">If the box stays black, the owner of the stream blocks embedding or the stream is not live yet.</p>
-    ${STREAMS[id]?'':'<button class="chip" id="rm">🗑 Remove my link</button>'}`;
+    <p class="mut" style="font-size:12px;margin-top:8px">Playing legal stream · ${STREAMS[id]?'Global stream':'Saved on this phone'}</p>
+    ${STREAMS[id]?'':'<button class="chip" id="rm" style="margin-top:6px">🗑 Remove my link</button>'}`;
     const v=el.querySelector('video');if(v)hls(v,u);
     const rm=el.querySelector('#rm');
     if(rm)rm.onclick=()=>{const m=myStreams();delete m[id];store.set('fl_streams',m);toast('Link removed');streamInto(el,f)};
     return;
   }
-  const q=encodeURIComponent('where to watch '+f.teams.home.name+' vs '+f.teams.away.name+' live');
-  el.innerHTML=`<div class="nostream">📡<h3>Stream unavailable</h3><p>No licensed stream is connected for this match. We never show fake streams.</p><p>Match ID: <b>${id}</b></p></div>
-  <div class="card" style="padding:14px;margin-top:12px"><b>Have a legal stream link?</b><p class="mut" style="font-size:12px;margin:4px 0 10px">Only paste a link you have the right to show (your own live video, or a partner's official embed). YouTube links and .m3u8 links work. It is saved only on this phone.</p>
-  <input id="su" type="text" placeholder="https://..." autocapitalize="off" autocorrect="off"><button class="btn" id="ss" style="width:100%;margin-top:10px">Save &amp; play</button></div>
-  <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">📺 Where to watch (official)</a>`;
+
+  const hName=f.teams.home.name,aName=f.teams.away.name;
+  const ytSearch=encodeURIComponent(hName+' vs '+aName+' highlights official');
+
+  el.innerHTML=`
+  <div class="nostream">
+    📡
+    <h3>Live Broadcast</h3>
+    <p>Live TV rights are reserved by official broadcasters.</p>
+    <p class="mut" style="font-size:12px;margin-top:4px">Match ID: <b>${id}</b></p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:9px;margin:14px 0">
+    <a class="btn" style="background:linear-gradient(135deg,#ff0055,#c70039);color:#fff" target="_blank" rel="noopener" href="https://www.1001.tv">
+      📺 Watch Live on 1001.tv (Iraq)
+    </a>
+    <a class="btn" style="background:linear-gradient(135deg,#5c2d91,#3d1763);color:#fff" target="_blank" rel="noopener" href="https://www.beinsports.com/ar-mena">
+      📺 Watch Live on beIN SPORTS (MENA)
+    </a>
+    <a class="btn" style="background:linear-gradient(135deg,#cc0000,#8f0000);color:#fff" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${ytSearch}">
+      ▶️ Watch Official YouTube Highlights
+    </a>
+  </div>
+
+  <div class="card" style="padding:14px;margin-top:14px">
+    <b>Have your own stream link?</b>
+    <p class="mut" style="font-size:12px;margin:4px 0 10px">Paste your own YouTube embed or .m3u8 video URL below (saved on this phone):</p>
+    <input id="su" type="text" placeholder="https://..." autocapitalize="off" autocorrect="off">
+    <button class="btn" id="ss" style="width:100%;margin-top:10px">Save &amp; play</button>
+  </div>`;
+
   el.querySelector('#ss').onclick=()=>{
     const e=toEmbed(el.querySelector('#su').value);
     if(!e){toast('Link must start with https://');return}
