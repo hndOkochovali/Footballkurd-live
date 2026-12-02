@@ -1,155 +1,390 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Football Live">
 <title>FOOTBALL LIVE</title>
 <style>
-*{box-sizing:border-box;margin:0}
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#04070d;color:#eaf0ff;min-height:100vh;padding-bottom:40px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px;position:sticky;top:0;background:#04070dee;border-bottom:1px solid #1a2a47;z-index:5}
-h1{font-size:20px;letter-spacing:2px}h1 b{color:#00e676}
-button{font:inherit;color:inherit;background:#13213b;border:1px solid #1a2a47;border-radius:20px;padding:8px 14px;cursor:pointer}
-button.on{background:#00e676;color:#03150b;border-color:#00e676;font-weight:700}
-nav,.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}
-nav button,.chips button{white-space:nowrap}
-main{padding:0 14px}
-.card{background:#0d1729;border:1px solid #1a2a47;border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer}
-.card.l{border-color:#00e67688}
-.top{display:flex;justify-content:space-between;font-size:12px;color:#8394b3;margin-bottom:10px}
-.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
-.tm{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600}
-.tm img{width:44px;height:44px;object-fit:contain}
-.sm{width:16px;height:16px;vertical-align:middle}
-.sc{font-size:28px;font-weight:800}
-.live{color:#00e676;font-weight:700}
-.st{color:#8394b3}
-.msg{padding:24px;text-align:center;color:#8394b3;background:#0d1729;border-radius:16px;border:1px dashed #1a2a47}
-.err{color:#ffb3bd;border-color:#5a2230}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:8px 4px;text-align:center;border-top:1px solid #1a2a47}
-th{font-size:11px;color:#8394b3;border:0}
-td.n{text-align:left;display:flex;align-items:center;gap:8px}
-td.n img{width:20px;height:20px}
-.player{aspect-ratio:16/9;background:#000;border-radius:16px;display:grid;place-items:center;text-align:center;padding:16px;border:1px solid #1a2a47;margin:12px 0}
-.ev{padding:10px 0;border-bottom:1px solid #1a2a47;font-size:14px}
-.star{background:none;border:0;font-size:20px;padding:0 6px}
-input{background:#0d1729;color:#fff;border:1px solid #1a2a47;border-radius:10px;padding:8px;width:90px}
+:root{--bg:#070d1a;--card:#0f1a2e;--card2:#14233d;--line:#1f3050;--txt:#e8eefc;--mut:#8a9bbd;--g:#17e06b;--r:#ff4d5e;--y:#ffd23f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:rgba(7,13,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:1px;font-size:17px}.logo b{color:var(--g)}
+.hb button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:38px;height:38px;font-size:17px;margin-left:8px}
+main{max-width:720px;margin:0 auto;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:rgba(10,18,34,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:9px 0 8px;font-size:11px}
+nav button span{display:block;font-size:20px}nav button.on{color:var(--g)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:7px 13px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--g);color:#04210f;border-color:var(--g);font-weight:700}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.btn{background:var(--g);color:#04210f;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.lh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card2);font-weight:700}
+.lh img{width:20px;height:20px;object-fit:contain}.lh small{margin-left:auto;color:var(--mut);font-weight:400}
+.m{display:grid;grid-template-columns:1fr 74px 1fr;align-items:center;gap:6px;padding:12px;border-top:1px solid var(--line)}
+.m:active,.li:active{background:var(--card2)}
+.t1,.t2{display:flex;align-items:center;gap:8px;min-width:0}.t1{justify-content:flex-end;text-align:right}
+.t1 span,.t2 span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.m img{width:26px;height:26px;object-fit:contain;flex:none}
+.mid{text-align:center}.mid b{display:block;font-size:16px}.mid small{color:var(--mut);font-size:11px}
+.lv{color:var(--g)!important}.sc.lv{color:var(--g)}
+.tm{font-size:14px!important;color:var(--txt)}
+.sk{height:62px;border-radius:14px;margin-bottom:10px;background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{text-align:center;color:var(--mut);padding:36px 16px}.empty h3{color:var(--txt);margin:0 0 6px}
+.mut{color:var(--mut)}small{color:var(--mut)}
+.sec{margin:16px 2px 8px;font-size:15px}
+.dbar{display:flex;gap:8px;margin-bottom:12px}
+.dbar button,.dbar input{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.dbar input{flex:1;min-width:0;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--mut);font-weight:500;padding:8px 4px;text-align:center}
+td{padding:9px 4px;text-align:center;border-top:1px solid var(--line)}
+td.tn{text-align:left;display:flex;align-items:center;gap:7px}td.tn img{width:20px;height:20px;object-fit:contain}
+td.rk{border-left:3px solid transparent;width:30px}
+.c1{border-left-color:var(--g)!important}.c2{border-left-color:#4da3ff!important}.c3{border-left-color:#ff9f40!important}.c4{border-left-color:var(--r)!important}
+.pts{font-weight:800}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none}.sheet.on{display:block}
+.sh{position:absolute;inset:0;top:20px;background:var(--bg);border-radius:18px 18px 0 0;display:flex;flex-direction:column;border:1px solid var(--line)}
+.shh{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
+.shh div{flex:1;font-weight:700;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shh button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:38px;height:36px;font-size:16px}
+#shB{overflow:auto;padding:12px;flex:1;padding-bottom:40px;-webkit-overflow-scrolling:touch}
+.mh{text-align:center;padding:10px 0 14px}
+.mh .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.tt{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}.tt img{width:52px;height:52px;object-fit:contain}
+.big{font-size:34px;font-weight:800}.mh .st{margin-top:4px;font-size:13px}
+.tabs{display:flex;gap:6px;margin:8px 0 12px}
+.tabs button{flex:1;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:9px 2px;font-size:13px}
+.tabs button.on{background:var(--card2);color:var(--g);border-color:var(--g);font-weight:700}
+.ev{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ev.aw{flex-direction:row-reverse;text-align:right}.ev .min{color:var(--g);font-weight:700;min-width:38px}
+.stl{display:flex;justify-content:space-between;font-size:13px;margin-top:10px}
+.bg{display:flex;height:6px;background:var(--line);border-radius:4px;overflow:hidden;gap:2px;margin-top:4px}
+.bg i{background:var(--g);display:block}.bg i.b{background:#4da3ff;margin-left:auto}
+.lu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lu h4{margin:0 0 6px}.lu h5{margin:12px 0 4px;color:var(--mut)}
+.pl{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.pl span{color:var(--g);min-width:22px;font-weight:700}.pl small{margin-left:auto}
+.nostream{text-align:center;padding:34px 16px;background:var(--card);border:1px dashed var(--line);border-radius:14px;font-size:34px}
+.nostream h3{margin:8px 0 4px;font-size:17px}.nostream p{font-size:13px;color:var(--mut);margin:0}
+.vid iframe,.vid video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.thead{display:flex;align-items:center;gap:12px;margin-bottom:6px}.thead img{width:56px;height:56px;object-fit:contain}
+.thead h2{margin:0;flex:1;font-size:19px}.star{background:none;border:0;color:var(--y);font-size:30px}
+.li{display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid var(--line)}.li img{width:26px;height:26px;object-fit:contain}
+.sbox{display:flex;gap:8px;margin-bottom:12px}
+input[type=text],input[type=password],input[type=number],select,#q{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px}
+label{display:block;margin:14px 0 6px;color:var(--mut);font-size:13px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--g);padding:10px 16px;border-radius:20px;z-index:99;display:none}
 </style>
 </head>
 <body>
-<header><h1>FOOTBALL <b>LIVE</b></h1><button onclick="setKey()">🔑 Key</button></header>
-<nav id="nav"></nav>
+<header>
+  <div class="logo">⚽ FOOTBALL <b>LIVE</b></div>
+  <div class="hb"><button id="bS">🔍</button><button id="bG">⚙️</button></div>
+</header>
 <main id="app"></main>
+<nav id="nav">
+  <button data-t="live"><span>🔴</span>Live</button>
+  <button data-t="matches"><span>📅</span>Matches</button>
+  <button data-t="leagues"><span>🏆</span>Leagues</button>
+  <button data-t="favs"><span>⭐</span>Favorites</button>
+</nav>
+<div class="sheet" id="sheet"><div class="sh"><div class="shh"><button id="shBack">←</button><div id="shT"></div><button id="shX">✕</button></div><div id="shB"></div></div></div>
+<div id="toast"></div>
 
 <script>
-const API='https://v3.football.api-sports.io';
-const LEAGUES={39:'Premier League',140:'La Liga',78:'Bundesliga',135:'Serie A',61:'Ligue 1',2:'Champions League',3:'Europa League',1:'World Cup',253:'MLS',307:'Saudi Pro League'};
+/* ===== SETTINGS YOU CAN EDIT ===== */
+const LEAGUES=[{id:39,n:'Premier League'},{id:140,n:'La Liga'},{id:78,n:'Bundesliga'},{id:135,n:'Serie A'},{id:61,n:'Ligue 1'},{id:2,n:'Champions League'},{id:3,n:'Europa League'},{id:1,n:'World Cup'},{id:253,n:'MLS'},{id:307,n:'Saudi Pro League'}];
+/* Only add streams you have the legal right to show.
+   Example: STREAMS[1234567]='https://your-licensed-player-link'; (.m3u8 also works) */
+const STREAMS={};
+/* ================================= */
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let key=localStorage.getItem('fl_key')||'';
-let favs=JSON.parse(localStorage.getItem('fl_favs')||'[]');
-let tab='live',league=39;
-let season=new Date().getMonth()>=6?new Date().getFullYear():new Date().getFullYear()-1;
-const teamCache={};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+const LIVE=new Set(['1H','HT','2H','ET','BT','P','LIVE','INT']),FIN=new Set(['FT','AET','PEN']);
+const IDS=LEAGUES.map(x=>x.id);
+const TZ=encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
+const hm=x=>new Date(x).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const defSeason=()=>{const d=new Date(),y=d.getFullYear();return d.getMonth()>=6?y:y-1};
+const S={tab:'live',date:ymd(new Date()),top:true,lg:39,lv:'table',season:+localStorage.getItem('fl_season')||defSeason()};
+let rid=0;
 
-function setKey(){
-  const k=prompt('Paste your API-Football key (saved only on this phone):',key);
-  if(k!==null){key=k.trim();localStorage.setItem('fl_key',key);render();}
-}
-async function api(path){
-  if(!key) throw new Error('Tap the 🔑 Key button at the top and paste your API-Football key.');
-  const r=await fetch(API+path,{headers:{'x-apisports-key':key}});
-  if(!r.ok) throw new Error('Request failed ('+r.status+')');
+/* ---------- API with cache ---------- */
+async function api(path,ttl=600,force=false){
+  const base=localStorage.getItem('fl_base')||'https://v3.football.api-sports.io';
+  const key=localStorage.getItem('fl_key')||'';
+  if(!key&&!localStorage.getItem('fl_base'))throw new Error('NOKEY');
+  const ck='c:'+path,c=store.get(ck,null);
+  if(c&&!force&&Date.now()-c.t<ttl*1000)return c.d;
+  let r;
+  try{r=await fetch(base+path,{headers:key?{'x-apisports-key':key}:{}})}
+  catch(e){if(c)return c.d;throw new Error('No internet, or the request was blocked.')}
+  const rem=r.headers.get('x-ratelimit-requests-remaining');if(rem!==null)localStorage.setItem('fl_rem',rem);
   const j=await r.json();
-  const e=Array.isArray(j.errors)?j.errors:Object.values(j.errors||{});
-  if(e.length) throw new Error(e.join('; '));
+  const er=j.errors,em=Array.isArray(er)?er[0]:Object.values(er||{})[0];
+  if(em){if(c)return c.d;throw new Error(em)}
+  try{store.set(ck,{t:Date.now(),d:j.response})}
+  catch{Object.keys(localStorage).filter(k=>k.startsWith('c:')).forEach(k=>localStorage.removeItem(k));try{store.set(ck,{t:Date.now(),d:j.response})}catch{}}
   return j.response;
 }
-const msg=(t,c='')=>`<div class="msg ${c}">${esc(t)}</div>`;
-const LIVE=['1H','HT','2H','ET','BT','P','LIVE'];
 
-function card(f){
-  const s=f.fixture.status.short,live=LIVE.includes(s);
-  const score=f.goals.home==null?new Date(f.fixture.date).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):f.goals.home+' - '+f.goals.away;
-  const st=live?`<span class="live">● ${s==='HT'?'HT':(f.fixture.status.elapsed||'')+"'"}</span>`:`<span class="st">${s==='NS'?'UPCOMING':s}</span>`;
-  return `<div class="card ${live?'l':''}" onclick="openMatch(${f.fixture.id})">
-  <div class="top"><span><img class="sm" src="${f.league.logo}"> ${esc(f.league.name)}</span>${st}</div>
-  <div class="row"><div class="tm"><img src="${f.teams.home.logo}"><span>${esc(f.teams.home.name)}</span></div>
-  <div class="sc">${score}</div>
-  <div class="tm"><img src="${f.teams.away.logo}"><span>${esc(f.teams.away.name)}</span></div></div></div>`;
+/* ---------- small helpers ---------- */
+const skel=()=>'<div class="sk"></div>'.repeat(6);
+const empty=m=>`<div class="empty">${m}</div>`;
+const logo=u=>u?`<img src="${esc(u)}" loading="lazy" onerror="this.style.visibility='hidden'">`:'';
+function errBox(e){
+  const m=e.message||String(e);
+  if(m==='NOKEY')return `<div class="empty"><h3>Welcome 👋</h3><p>To see real matches, add your free API-Football key.</p><button class="btn" data-act="settings">🔑 Add API key</button></div>`;
+  const hint=/plan|season|free/i.test(m)?'<p>Free plan tip: open ⚙️ Settings and set Season to 2023.</p>':'';
+  return `<div class="empty"><h3>Problem</h3><p>${esc(m)}</p>${hint}<button class="btn" data-act="settings">⚙️ Settings</button></div>`;
 }
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',1800)}
+const getFavs=()=>store.get('fl2_favs',[]);
+const isFav=id=>getFavs().some(t=>t.id==id);
+function toggleFav(t){let f=getFavs();f=f.some(x=>x.id==t.id)?f.filter(x=>x.id!=t.id):[...f,t];store.set('fl2_favs',f)}
+const attrT=t=>`data-team="${t.id}" data-name="${esc(t.name)}" data-logo="${esc(t.logo||'')}"`;
 
-function renderNav(){
-  const items=[['live','Live'],['today','Today'],['standings','Standings'],['favs','Favorites ★']];
-  $('#nav').innerHTML=items.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+/* ---------- match rows ---------- */
+function row(f){
+  const s=f.fixture.status.short,L=LIVE.has(s),F=FIN.has(s);
+  const mid=(L||F)?`<b class="sc ${L?'lv':''}">${f.goals.home??0} - ${f.goals.away??0}</b>`:`<b class="tm">${hm(f.fixture.date)}</b>`;
+  const sub=L?`<small class="lv">● ${s==='HT'?'HT':(f.fixture.status.elapsed||'')+"'"}</small>`:F?'<small>FT</small>':['NS','TBD'].includes(s)?'':`<small>${esc(s)}</small>`;
+  return `<div class="m" data-fx="${f.fixture.id}"><div class="t1"><span>${esc(f.teams.home.name)}</span>${logo(f.teams.home.logo)}</div><div class="mid">${mid}${sub}</div><div class="t2">${logo(f.teams.away.logo)}<span>${esc(f.teams.away.name)}</span></div></div>`;
 }
-function go(t){tab=t;render();}
+function groups(list){
+  const m=new Map();
+  list.forEach(f=>{const k=f.league.id;if(!m.has(k))m.set(k,{l:f.league,a:[]});m.get(k).a.push(f)});
+  return [...m.values()].sort((a,b)=>{const i=IDS.indexOf(a.l.id),j=IDS.indexOf(b.l.id);return (i<0?99:i)-(j<0?99:j)||a.l.name.localeCompare(b.l.name)})
+  .map(g=>`<div class="card"><div class="lh">${logo(g.l.logo)}<span>${esc(g.l.name)}</span><small>${esc(g.l.country||'')}</small></div>${g.a.sort((x,y)=>x.fixture.timestamp-y.fixture.timestamp).map(row).join('')}</div>`).join('');
+}
+const topChips=()=>`<button class="chip ${S.top?'on':''}" data-act="top">Top 10</button><button class="chip ${!S.top?'on':''}" data-act="all">All</button>`;
 
-async function render(){
-  renderNav();
-  const app=$('#app');
-  app.innerHTML=msg('Loading…');
-  try{
-    if(tab==='live'){
-      const d=(await api('/fixtures?live=all')).filter(f=>LEAGUES[f.league.id]);
-      app.innerHTML=d.length?d.map(card).join(''):msg('No matches are live right now in the supported competitions.');
-    }
-    else if(tab==='today'){
-      const day=new Date().toISOString().slice(0,10);
-      const d=(await api('/fixtures?date='+day)).filter(f=>LEAGUES[f.league.id]);
-      app.innerHTML=d.length?d.map(card).join(''):msg('No matches today in the supported competitions.');
-    }
-    else if(tab==='standings'){
-      const chips=Object.entries(LEAGUES).map(([id,n])=>`<button class="${+id===league?'on':''}" onclick="league=${id};render()">${n}</button>`).join('');
-      const head=`<div class="chips">${chips}</div><p style="padding:0 0 10px;font-size:13px;color:#8394b3">Season <input id="sea" type="number" value="${season}" onchange="season=+this.value;render()"></p>`;
-      const r=await api(`/standings?league=${league}&season=${season}`);
-      const groups=r[0]?.league?.standings||[];
-      if(!groups.length){app.innerHTML=head+msg('No standings available for this season.');return;}
-      app.innerHTML=head+groups.map(g=>{
-        g.forEach(x=>teamCache[x.team.id]=x.team);
-        return `<div class="card" style="cursor:default;overflow-x:auto"><table><tr><th>#</th><th style="text-align:left">Team</th><th>P</th><th>GD</th><th>Pts</th><th></th></tr>`+
-        g.map(x=>`<tr><td>${x.rank}</td><td class="n"><img src="${x.team.logo}">${esc(x.team.name)}</td><td>${x.all.played}</td><td>${x.goalsDiff}</td><td><b>${x.points}</b></td><td><button class="star" onclick="fav(${x.team.id})">${favs.some(f=>f.id===x.team.id)?'★':'☆'}</button></td></tr>`).join('')+`</table></div>`;
-      }).join('');
-    }
-    else if(tab==='favs'){
-      if(!favs.length){app.innerHTML=msg('No favorites yet. Open Standings and tap ☆ next to a club.');return;}
-      app.innerHTML=favs.map(f=>`<div class="card" onclick="teamMatches(${f.id})"><div class="row" style="grid-template-columns:auto 1fr auto;text-align:left"><img style="width:44px;height:44px" src="${f.logo}"><b>${esc(f.name)}</b><button class="star" onclick="event.stopPropagation();fav(${f.id})">★</button></div></div>`).join('')+`<p class="msg" style="margin-top:8px">Tap a club to see its latest matches.</p>`;
-    }
-  }catch(e){
-    app.innerHTML=msg(e.message,'err');
+/* ---------- views ---------- */
+async function load(fn){
+  const my=++rid;app.innerHTML=skel();
+  try{const h=await fn();if(my===rid)app.innerHTML=h}catch(e){if(my===rid)app.innerHTML=errBox(e)}
+}
+const vLive=force=>load(async()=>{
+  let r=await api('/fixtures?live=all',60,force);
+  if(S.top)r=r.filter(f=>IDS.includes(f.league.id));
+  const auto=localStorage.getItem('fl_auto')==='1';
+  return `<div class="bar"><button class="chip" data-act="refresh">↻ Refresh</button>${topChips()}<button class="chip ${auto?'on':''}" data-act="auto">Auto ${auto?'ON':'OFF'}</button></div><div class="mut" style="margin:-4px 2px 10px;font-size:12px">Updated ${hm(Date.now())} · each refresh uses 1 request</div>`+(r.length?groups(r):empty('No live matches right now.'));
+});
+const vMatches=force=>load(async()=>{
+  const today=ymd(new Date());
+  let r=await api(`/fixtures?date=${S.date}&timezone=${TZ}`,S.date===today?300:3600,force);
+  if(S.top)r=r.filter(f=>IDS.includes(f.league.id));
+  return `<div class="dbar"><button data-act="prev">‹</button><input type="date" id="dt" value="${S.date}"><button data-act="next">›</button></div><div class="bar"><button class="chip" data-act="today">Today</button>${topChips()}</div>`+(r.length?groups(r):empty('No matches for this date.'));
+});
+const vLeagues=force=>load(async()=>{
+  const chips=`<div class="scroll">${LEAGUES.map(l=>`<button class="chip ${l.id===S.lg?'on':''}" data-lg="${l.id}">${esc(l.n)}</button>`).join('')}</div><div class="tabs">${[['table','Table'],['fixtures','Fixtures'],['results','Results']].map(([k,n])=>`<button class="${S.lv===k?'on':''}" data-lv="${k}">${n}</button>`).join('')}</div>`;
+  const note=`<p class="mut" style="font-size:12px;margin:0 2px 10px">Season ${S.season}/${S.season+1} · if empty, change season in ⚙️</p>`;
+  if(S.lv==='table'){
+    const r=await api(`/standings?league=${S.lg}&season=${S.season}`,3600,force);
+    const gs=r[0]?.league?.standings;
+    if(!gs||!gs.length)return chips+note+empty('No table available for this season.');
+    return chips+note+gs.map(g=>`<div class="card">${g[0].group?`<div class="lh">${esc(g[0].group)}</div>`:''}<table><tr><th></th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>${g.map(x=>{const d=x.description||'';const c=/Champions League|Promotion|Final|Round of 16|1\/8/i.test(d)?'c1':/Europa|Conference|Play/i.test(d)?'c3':/Relegation/i.test(d)?'c4':'';return `<tr><td class="rk ${c}">${x.rank}</td><td class="tn" ${attrT(x.team)}>${logo(x.team.logo)}${esc(x.team.name)}</td><td>${x.all.played}</td><td>${x.all.win}</td><td>${x.all.draw}</td><td>${x.all.lose}</td><td>${x.goalsDiff}</td><td class="pts">${x.points}</td></tr>`}).join('')}</table></div>`).join('');
   }
+  const r=await api(`/fixtures?league=${S.lg}&season=${S.season}`,3600,force);
+  if(S.lv==='fixtures'){
+    const a=r.filter(f=>['NS','TBD'].includes(f.fixture.status.short)).sort((x,y)=>x.fixture.timestamp-y.fixture.timestamp).slice(0,30);
+    return chips+note+(a.length?dated(a):empty('No upcoming fixtures.'));
+  }
+  const a=r.filter(f=>FIN.has(f.fixture.status.short)).sort((x,y)=>y.fixture.timestamp-x.fixture.timestamp).slice(0,30);
+  return chips+note+(a.length?dated(a):empty('No results yet.'));
+});
+function dated(list){
+  const m={};list.forEach(f=>{const d=new Date(f.fixture.date).toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'});(m[d]=m[d]||[]).push(f)});
+  return Object.entries(m).map(([d,a])=>`<div class="card"><div class="lh"><span>${d}</span></div>${a.map(row).join('')}</div>`).join('');
+}
+const vFavs=()=>load(async()=>{
+  const fv=getFavs();
+  if(!fv.length)return empty('⭐ No favorite clubs yet.<br>Open a club (tap a team in a match, table or search) and tap ☆.');
+  let h=`<div class="card"><div class="lh"><span>My clubs</span></div>${fv.map(t=>`<div class="li" ${attrT(t)}>${logo(t.logo)}<span>${esc(t.name)}</span></div>`).join('')}</div>`;
+  try{
+    const r=await api(`/fixtures?date=${ymd(new Date())}&timezone=${TZ}`,600);
+    const ids=fv.map(t=>+t.id),mine=r.filter(f=>ids.includes(f.teams.home.id)||ids.includes(f.teams.away.id));
+    h+='<h3 class="sec">Today</h3>'+(mine.length?groups(mine):empty('No matches today for your clubs.'));
+  }catch(e){h+=errBox(e)}
+  return h;
+});
+function render(force){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+  ({live:vLive,matches:vMatches,leagues:vLeagues,favs:vFavs})[S.tab](force===true);
 }
 
-function fav(id){
-  const t=teamCache[id]||favs.find(f=>f.id===id);
-  if(favs.some(f=>f.id===id)) favs=favs.filter(f=>f.id!==id);
-  else if(t) favs.push({id:t.id,name:t.name,logo:t.logo});
-  localStorage.setItem('fl_favs',JSON.stringify(favs));
-  render();
+/* ---------- sheet (pop-up pages) ---------- */
+const sheet=$('#sheet'),stack=[];
+function push(title,fn){stack.push({title,fn});showTop()}
+function showTop(){
+  const t=stack[stack.length-1];
+  if(!t){sheet.classList.remove('on');document.body.style.overflow='';return}
+  sheet.classList.add('on');document.body.style.overflow='hidden';
+  $('#shT').textContent=t.title;const b=$('#shB');b.innerHTML='';b.scrollTop=0;
+  t.fn(b,()=>stack[stack.length-1]===t);
+}
+const closeAll=()=>{stack.length=0;showTop()};
+$('#shX').onclick=closeAll;
+$('#shBack').onclick=()=>{stack.pop();showTop()};
+
+/* ---------- match page ---------- */
+function openMatch(id){
+  push('Match',async(b,alive)=>{
+    b.innerHTML=skel();
+    try{
+      const r=await api('/fixtures?id='+id,120);
+      if(!alive())return;
+      if(!r[0]){b.innerHTML=empty('Match not found.');return}
+      renderMatch(b,r[0]);
+    }catch(e){if(alive())b.innerHTML=errBox(e)}
+  });
+}
+const num=v=>parseFloat(String(v??0).replace('%',''))||0;
+function renderMatch(b,f){
+  const s=f.fixture.status.short,L=LIVE.has(s),F=FIN.has(s);
+  const T=t=>`<div class="tt" ${attrT(t)}>${logo(t.logo)}<span>${esc(t.name)}</span></div>`;
+  const score=(L||F)?`${f.goals.home??0} - ${f.goals.away??0}`:hm(f.fixture.date);
+  const st=L?`<span class="lv">● LIVE ${f.fixture.status.elapsed||''}'</span>`:F?'Full time':esc(f.fixture.status.long);
+  b.innerHTML=`<div class="mh"><div class="mut" style="margin-bottom:8px">${esc(f.league.name)} · ${esc(f.league.round||'')}</div><div class="row">${T(f.teams.home)}<div><div class="big ${L?'lv':''}">${score}</div><div class="st">${st}</div></div>${T(f.teams.away)}</div><div class="mut" style="margin-top:10px;font-size:12px">${new Date(f.fixture.date).toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})}${f.fixture.venue?.name?' · '+esc(f.fixture.venue.name):''}</div></div>
+  <div class="tabs"><button class="on" data-k="s">Summary</button><button data-k="t">Stats</button><button data-k="l">Lineups</button><button data-k="v">Stream</button></div><div id="mc"></div>`;
+  const mc=b.querySelector('#mc'),tabs=[...b.querySelectorAll('.tabs button')];
+  const show=k=>{tabs.forEach(x=>x.classList.toggle('on',x.dataset.k===k));mc.innerHTML=k==='s'?evHtml(f):k==='t'?statsHtml(f):k==='l'?lineupHtml(f):streamHtml(f)};
+  tabs.forEach(x=>x.onclick=()=>show(x.dataset.k));show('s');
+}
+function evHtml(f){
+  const ev=f.events||[];
+  if(!ev.length)return empty('No events yet.');
+  return `<div class="card">${ev.map(e=>{
+    const home=e.team.id===f.teams.home.id;
+    const ic=e.type==='Goal'?(e.detail==='Missed Penalty'?'❌':'⚽'):e.type==='Card'?(String(e.detail).includes('Red')?'🟥':'🟨'):e.type==='subst'?'🔁':'📺';
+    const min=e.time.elapsed+(e.time.extra?'+'+e.time.extra:'');
+    return `<div class="ev ${home?'':'aw'}"><span class="min">${min}'</span><span>${ic}</span><span>${esc(e.player?.name||'')}${e.assist?.name?` <small>(${esc(e.assist.name)})</small>`:''}<small> ${esc(e.detail||'')}</small></span></div>`;
+  }).join('')}</div>`;
+}
+function statsHtml(f){
+  const s=f.statistics||[];
+  if(s.length<2)return empty('No statistics for this match.');
+  return `<div class="card" style="padding:4px 14px 14px">${s[0].statistics.map((x,i)=>{
+    const o=s[1].statistics[i]?.value,a=num(x.value),c=num(o),t=(a+c)||1;
+    return `<div class="stl"><b>${esc(x.value??0)}</b><span class="mut">${esc(x.type)}</span><b>${esc(o??0)}</b></div><div class="bg"><i style="width:${a/t*100}%"></i><i class="b" style="width:${c/t*100}%"></i></div>`;
+  }).join('')}</div>`;
+}
+function lineupHtml(f){
+  const l=f.lineups||[];
+  if(!l.length)return empty('Lineups are not available yet.');
+  const p=x=>`<div class="pl"><span>${x.player.number??''}</span>${esc(x.player.name)}</div>`;
+  return `<div class="lu">${l.map(t=>`<div><h4>${esc(t.team.name)} <small>${esc(t.formation||'')}</small></h4>${t.startXI.map(p).join('')}<h5>Substitutes</h5>${t.substitutes.map(p).join('')}<p class="mut" style="font-size:12px">Coach: ${esc(t.coach?.name||'-')}</p></div>`).join('')}</div>`;
+}
+function streamHtml(f){
+  const u=STREAMS[f.fixture.id];
+  if(u)return `<div class="vid">${/\.m3u8/.test(u)?`<video controls playsinline src="${esc(u)}"></video>`:`<iframe src="${esc(u)}" allowfullscreen allow="autoplay;fullscreen;picture-in-picture"></iframe>`}</div>`;
+  return `<div class="nostream">📡<h3>Stream unavailable</h3><p>No licensed stream is connected for this match. We never show fake streams.</p></div>`;
 }
 
+/* ---------- club page ---------- */
+function openTeam(id,name,lg){
+  push(name||'Club',async(b,alive)=>{
+    b.innerHTML=`<div class="thead">${logo(lg)}<h2>${esc(name)}</h2><button class="star" id="fv">${isFav(id)?'★':'☆'}</button></div><div class="tabs"><button class="on" data-k="m">Matches</button><button data-k="s">Squad</button></div><div id="tc">${skel()}</div>`;
+    const tc=b.querySelector('#tc'),tabs=[...b.querySelectorAll('.tabs button')];
+    b.querySelector('#fv').onclick=e=>{toggleFav({id,name,logo:lg});e.target.textContent=isFav(id)?'★':'☆';toast(isFav(id)?'Added to favorites':'Removed')};
+    const show=async k=>{
+      tabs.forEach(x=>x.classList.toggle('on',x.dataset.k===k));tc.innerHTML=skel();
+      try{const h=k==='m'?await teamMatches(id):await squad(id);if(alive())tc.innerHTML=h}catch(e){if(alive())tc.innerHTML=errBox(e)}
+    };
+    tabs.forEach(x=>x.onclick=()=>show(x.dataset.k));show('m');
+  });
+}
 async function teamMatches(id){
-  const app=$('#app');app.innerHTML=msg('Loading…');
-  try{
-    const d=await api('/fixtures?team='+id+'&last=5');
-    app.innerHTML=`<p style="margin-bottom:10px"><button onclick="go('favs')">← Back</button></p>`+(d.length?d.map(card).join(''):msg('No matches found.'));
-  }catch(e){app.innerHTML=`<p><button onclick="go('favs')">← Back</button></p>`+msg(e.message,'err');}
+  const r=await api(`/fixtures?team=${id}&season=${S.season}`,3600);
+  const up=r.filter(f=>['NS','TBD'].includes(f.fixture.status.short)).sort((a,b)=>a.fixture.timestamp-b.fixture.timestamp).slice(0,5);
+  const dn=r.filter(f=>FIN.has(f.fixture.status.short)).sort((a,b)=>b.fixture.timestamp-a.fixture.timestamp).slice(0,10);
+  if(!up.length&&!dn.length)return empty('No matches found for this season. Try another season in ⚙️.');
+  return (up.length?`<h3 class="sec">Upcoming</h3><div class="card">${up.map(row).join('')}</div>`:'')+(dn.length?`<h3 class="sec">Recent results</h3><div class="card">${dn.map(row).join('')}</div>`:'');
+}
+async function squad(id){
+  const r=await api(`/players/squads?team=${id}`,86400);
+  const p=r[0]?.players||[];
+  if(!p.length)return empty('Squad not available.');
+  const by={};p.forEach(x=>(by[x.position]=by[x.position]||[]).push(x));
+  return ['Goalkeeper','Defender','Midfielder','Attacker'].filter(k=>by[k]).map(k=>`<div class="card"><div class="lh"><span>${k}s</span></div>${by[k].map(x=>`<div class="pl" style="padding:9px 12px"><span>${x.number??''}</span>${esc(x.name)}<small>${x.age?x.age+' y':''}</small></div>`).join('')}</div>`).join('');
 }
 
-async function openMatch(id){
-  const app=$('#app');app.innerHTML=msg('Loading…');
-  try{
-    const [f]=await api('/fixtures?id='+id);
-    const ev=(f.events||[]).map(e=>{
-      const ic=e.type==='Goal'?'⚽':e.type==='Card'?(e.detail.includes('Red')?'🟥':'🟨'):e.type==='subst'?'🔁':'•';
-      return `<div class="ev">${e.time.elapsed}' ${ic} <b>${esc(e.player.name||'')}</b> <span class="st">(${esc(e.team.name)})</span></div>`;
-    }).join('');
-    app.innerHTML=`<p style="margin-bottom:10px"><button onclick="go(tab)">← Back</button></p>`+card(f).replace('onclick="openMatch('+id+')"','')+
-    `<div class="player"><div><div style="font-size:36px">📡</div><h3>Stream unavailable</h3><p class="st" style="font-size:13px;margin-top:6px">No licensed stream is connected for this match. Please watch on your official broadcaster.</p></div></div>
-    <h3 style="margin:14px 0 6px">Match events</h3>`+(ev||msg('No events yet.'));
-  }catch(e){app.innerHTML=`<p><button onclick="go(tab)">← Back</button></p>`+msg(e.message,'err');}
+/* ---------- search ---------- */
+function openSearch(){
+  push('Search',b=>{
+    b.innerHTML=`<div class="sbox"><input id="q" type="text" placeholder="Club or league (min 3 letters)" enterkeyhint="search"><button class="btn" id="go">Go</button></div><div id="sr"></div>`;
+    const q=b.querySelector('#q'),sr=b.querySelector('#sr');
+    const run=async()=>{
+      const v=q.value.trim();
+      if(v.length<3){sr.innerHTML=empty('Type at least 3 letters.');return}
+      const lg=LEAGUES.filter(x=>x.n.toLowerCase().includes(v.toLowerCase()));
+      let h=lg.length?`<div class="card">${lg.map(x=>`<div class="li" data-lg="${x.id}">🏆 ${esc(x.n)}</div>`).join('')}</div>`:'';
+      sr.innerHTML=h+skel();
+      try{
+        const r=await api('/teams?search='+encodeURIComponent(v),3600);
+        h+=r.length?`<div class="card">${r.slice(0,25).map(x=>`<div class="li" ${attrT(x.team)}>${logo(x.team.logo)}<span>${esc(x.team.name)}</span><small style="margin-left:auto">${esc(x.team.country||'')}</small></div>`).join('')}</div>`:(lg.length?'':empty('Nothing found.'));
+        sr.innerHTML=h;
+      }catch(e){sr.innerHTML=h+errBox(e)}
+    };
+    b.querySelector('#go').onclick=run;q.onkeydown=e=>{if(e.key==='Enter')run()};setTimeout(()=>q.focus(),200);
+  });
 }
+
+/* ---------- settings ---------- */
+function openSettings(){
+  push('Settings',b=>{
+    const yrs=[];for(let y=defSeason()+1;y>=2019;y--)yrs.push(y);
+    b.innerHTML=`<label>API-Football key</label><input id="k" type="password" placeholder="Paste your key" value="${esc(localStorage.getItem('fl_key')||'')}">
+    <label>Season (free plan usually allows 2021–2023)</label><select id="se">${yrs.map(y=>`<option value="${y}" ${y===S.season?'selected':''}>${y}/${y+1}</option>`).join('')}</select>
+    <label>Server URL (optional, for a hidden-key server later)</label><input id="ba" type="text" placeholder="leave empty" value="${esc(localStorage.getItem('fl_base')||'')}">
+    <p class="mut">Requests left today: <b style="color:var(--g)">${localStorage.getItem('fl_rem')??'unknown'}</b></p>
+    <button class="btn" id="sv" style="width:100%">Save</button>
+    <button class="chip" id="cc" style="width:100%;margin-top:12px;padding:12px">Clear saved data (cache)</button>
+    <p class="mut" style="font-size:12px;margin-top:18px">Your key stays only on this phone. Streams: only legally licensed ones can be shown.</p>`;
+    b.querySelector('#sv').onclick=()=>{
+      const k=b.querySelector('#k').value.trim(),base=b.querySelector('#ba').value.trim().replace(/\/$/,'');
+      k?localStorage.setItem('fl_key',k):localStorage.removeItem('fl_key');
+      base?localStorage.setItem('fl_base',base):localStorage.removeItem('fl_base');
+      S.season=+b.querySelector('#se').value;localStorage.setItem('fl_season',S.season);
+      closeAll();toast('Saved ✓');render(true);
+    };
+    b.querySelector('#cc').onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith('c:')).forEach(k=>localStorage.removeItem(k));toast('Cache cleared')};
+  });
+}
+
+/* ---------- events ---------- */
+function act(a){
+  if(a==='settings')openSettings();
+  else if(a==='refresh')render(true);
+  else if(a==='top'||a==='all'){S.top=a==='top';render()}
+  else if(a==='prev'||a==='next'){S.date=addDays(S.date,a==='next'?1:-1);render()}
+  else if(a==='today'){S.date=ymd(new Date());render()}
+  else if(a==='auto'){localStorage.setItem('fl_auto',localStorage.getItem('fl_auto')==='1'?'0':'1');render()}
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-t],[data-fx],[data-team],[data-lg],[data-lv],[data-act]');
+  if(!el)return;const d=el.dataset;
+  if(d.t){S.tab=d.t;closeAll();render();scrollTo(0,0)}
+  else if(d.fx)openMatch(d.fx);
+  else if(d.team)openTeam(d.team,d.name,d.logo);
+  else if(d.lg){S.tab='leagues';S.lg=+d.lg;closeAll();render()}
+  else if(d.lv){S.lv=d.lv;render()}
+  else if(d.act)act(d.act);
+});
+document.addEventListener('change',e=>{if(e.target.id==='dt'&&e.target.value){S.date=e.target.value;render()}});
+$('#bS').onclick=openSearch;$('#bG').onclick=openSettings;
+setInterval(()=>{if(S.tab==='live'&&localStorage.getItem('fl_auto')==='1'&&!document.hidden&&!stack.length)render(true)},60000);
+const app=$('#app');
 render();
 </script>
 </body>
